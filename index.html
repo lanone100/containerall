@@ -1,879 +1,2004 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>多箱型貨櫃裝載計算系統</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- saved from url=(0041)https://lanone100.github.io/containerone/ -->
+<html lang="zh-TW" data-theme="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#e9efff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<title>貨櫃裝載計算表</title>
+<link href="./貨櫃裝載計算表_files/css2" rel="stylesheet">
 <style>
-:root {
-  /* Light Mode */
-  --ios-bg: #F2F2F7;
-  --ios-card: #FFFFFF;
-  --ios-card2: #F9F9FB;
-  --ios-border: rgba(60,60,67,0.12);
-  --ios-sep: rgba(60,60,67,0.08);
-  --ios-blue: #007AFF;
-  --ios-blue-light: rgba(0,122,255,0.10);
-  --ios-green: #34C759;
-  --ios-green-light: rgba(52,199,89,0.10);
-  --ios-orange: #FF9500;
-  --ios-orange-light: rgba(255,149,0,0.10);
-  --ios-red: #FF3B30;
-  --ios-red-light: rgba(255,59,48,0.10);
-  --ios-purple: #AF52DE;
-  --ios-purple-light: rgba(175,82,222,0.10);
-  --ios-teal: #5AC8FA;
-  --ios-pink: #FF2D55;
-  --ios-indigo: #5856D6;
-  --ios-text: #1C1C1E;
-  --ios-text2: #3A3A3C;
-  --ios-muted: #8E8E93;
-  --ios-muted2: #AEAEB2;
-  --ios-fill: rgba(120,120,128,0.12);
-  --ios-fill2: rgba(120,120,128,0.08);
-  --nav-bg: rgba(242,242,247,0.88);
-  --canvas-bg: #F0F0F5;
-  --font: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-  --r-card: 16px;
-  --r-btn: 14px;
-  --r-input: 12px;
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
-  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
-  --shadow-lg: 0 10px 40px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+/* ═══════════════════════════════════════
+   LIGHT MODE tokens  (default)
+═══════════════════════════════════════ */
+:root, [data-theme="light"] {
+  --bg:             #f2f2f7;
+  --bg2:            #e5e5ea;
+  --bg3:            #d1d1d6;
+  --surface:        #ffffff;
+  --surface2:       #f2f2f7;
+  --surface-glass:  rgba(255,255,255,0.85);
+  --border:         rgba(60,60,67,0.13);
+  --sep:            rgba(60,60,67,0.09);
+
+  --t1:   #1c1c1e;
+  --t2:   #3a3a3c;
+  --t3:   #636366;
+  --t4:   #aeaeb2;
+
+  --accent:   #007AFF;
+  --ok:       #30D158;
+  --warn:     #FF3B30;
+  --teal:     #30D158;
+
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.09), 0 1px 4px rgba(0,0,0,0.05);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.11), 0 2px 8px rgba(0,0,0,0.06);
+
+  /* canvas colors */
+  --canvas-bg:     #f2f2f7;
+  --canvas-title:  #1c1c1e;
+  --canvas-axis:   #636366;
+  --canvas-corner: #1c1c1e;
 }
 
-/* ── Dark Mode ── */
-html.dark {
-  --ios-bg: #000000;
-  --ios-card: #1C1C1E;
-  --ios-card2: #2C2C2E;
-  --ios-border: rgba(255,255,255,0.10);
-  --ios-sep: rgba(255,255,255,0.07);
-  --ios-blue: #0A84FF;
-  --ios-blue-light: rgba(10,132,255,0.18);
-  --ios-green: #30D158;
-  --ios-green-light: rgba(48,209,88,0.18);
-  --ios-orange: #FF9F0A;
-  --ios-orange-light: rgba(255,159,10,0.18);
-  --ios-red: #FF453A;
-  --ios-red-light: rgba(255,69,58,0.18);
-  --ios-purple: #BF5AF2;
-  --ios-purple-light: rgba(191,90,242,0.18);
-  --ios-teal: #64D2FF;
-  --ios-pink: #FF375F;
-  --ios-indigo: #5E5CE6;
-  --ios-text: #FFFFFF;
-  --ios-text2: #EBEBF5;
-  --ios-muted: #8E8E93;
-  --ios-muted2: #636366;
-  --ios-fill: rgba(120,120,128,0.24);
-  --ios-fill2: rgba(120,120,128,0.16);
-  --nav-bg: rgba(28,28,30,0.88);
-  --canvas-bg: #0A0A0C;
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
-  --shadow-md: 0 4px 16px rgba(0,0,0,0.5), 0 2px 4px rgba(0,0,0,0.3);
-  --shadow-lg: 0 10px 40px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4);
+/* ═══════════════════════════════════════
+   DARK MODE tokens
+═══════════════════════════════════════ */
+[data-theme="dark"] {
+  --bg:             #000000;
+  --bg2:            #1c1c1e;
+  --bg3:            #2c2c2e;
+  --surface:        #1c1c1e;
+  --surface2:       #2c2c2e;
+  --surface-glass:  rgba(28,28,30,0.88);
+  --border:         rgba(255,255,255,0.10);
+  --sep:            rgba(255,255,255,0.07);
+
+  --t1:   #ffffff;
+  --t2:   #ebebf5cc;
+  --t3:   #ebebf599;
+  --t4:   #ebebf54d;
+
+  --accent:   #0A84FF;
+  --ok:       #30D158;
+  --warn:     #FF453A;
+  --teal:     #30D158;
+
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.40);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.50);
+  --shadow-lg: 0 8px 36px rgba(0,0,0,0.60);
+
+  --canvas-bg:     #1c1c1e;
+  --canvas-title:  #ffffff;
+  --canvas-axis:   #8e8e93;
+  --canvas-corner: #ffffff;
 }
 
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+/* ═══════════════════════════════════════
+   Theme transition
+═══════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box; margin: 0; padding: 0;
+  transition: background-color 0.28s ease, border-color 0.28s ease, color 0.20s ease, box-shadow 0.28s ease;
+}
 
-html { transition: background 0.3s ease; }
-
+/* ═══════════════════════════════════════
+   Base
+═══════════════════════════════════════ */
 body {
-  font-family: var(--font);
-  background: var(--ios-bg);
-  color: var(--ios-text);
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--t1);
   min-height: 100vh;
-  padding-bottom: 60px;
+  padding-bottom: 52px;
   -webkit-font-smoothing: antialiased;
-  transition: background 0.3s ease, color 0.3s ease;
 }
 
-/* ── Header ── */
-.nav-bar {
-  background: var(--nav-bg);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--ios-border);
-  position: sticky; top: 0; z-index: 200;
-  padding: 0 20px;
-  transition: background 0.3s ease, border-color 0.3s ease;
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+.header {
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  border-bottom: 0.5px solid var(--border);
+  padding: 14px 16px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 300;
 }
-.nav-inner {
-  max-width: 600px; margin: 0 auto;
-  display: flex; align-items: center; gap: 14px;
-  height: 60px;
+
+.header-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
-.nav-icon {
-  width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
-  background: linear-gradient(145deg, #007AFF 0%, #5AC8FA 100%);
+
+.header-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(145deg, #007AFF, #5E5CE6);
+  border-radius: 9px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-  box-shadow: 0 3px 10px rgba(0,122,255,0.35);
+  font-size: 19px;
+  box-shadow: 0 2px 8px rgba(0,122,255,0.32);
+  flex-shrink: 0;
 }
-.nav-title { font-size: 17px; font-weight: 700; color: var(--ios-text); letter-spacing: -0.3px; }
-.nav-sub { font-size: 11px; color: var(--ios-muted); font-weight: 400; letter-spacing: 0.2px; margin-top: 1px; }
 
-/* ── Dark Mode Toggle ── */
-.nav-spacer { flex: 1; }
-.theme-toggle {
-  width: 44px; height: 28px; border-radius: 14px; border: none; cursor: pointer;
-  background: var(--ios-fill); position: relative; flex-shrink: 0;
-  transition: background 0.25s ease;
-  display: flex; align-items: center; padding: 3px;
+.header-text { flex: 1; }
+
+.header h1 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--t1);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
 }
-.theme-toggle-knob {
-  width: 22px; height: 22px; border-radius: 11px;
-  background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.25);
-  transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), background 0.25s ease;
+
+.header p {
+  font-size: 11px;
+  color: var(--t3);
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 1px;
+}
+
+/* ── Theme toggle button ── */
+.theme-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--surface2);
+  cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  font-size: 12px; line-height: 1;
-}
-html.dark .theme-toggle { background: var(--ios-indigo); }
-html.dark .theme-toggle-knob { transform: translateX(16px); background: #1C1C1E; }
-
-/* ── Main ── */
-.main { max-width: 600px; margin: 0 auto; padding: 20px 16px; }
-
-/* ── Section Label ── */
-.section-label {
-  font-size: 13px; font-weight: 600; color: var(--ios-muted);
-  text-transform: uppercase; letter-spacing: 0.8px;
-  padding: 0 6px; margin-bottom: 8px; margin-top: 24px;
-}
-.section-label:first-child { margin-top: 0; }
-
-/* ── Cards ── */
-.ios-card {
-  background: var(--ios-card);
-  border-radius: var(--r-card);
+  font-size: 17px;
+  flex-shrink: 0;
   box-shadow: var(--shadow-sm);
-  margin-bottom: 12px;
-  overflow: hidden;
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1), background-color 0.25s, box-shadow 0.25s;
 }
 
-/* ── Container Type Selector ── */
-.type-scroll {
-  display: grid; grid-template-columns: repeat(5,1fr); gap: 8px;
-  padding: 14px 16px;
-}
-.type-btn {
-  background: var(--ios-fill2);
-  border: none; border-radius: 10px;
-  padding: 10px 4px; text-align: center;
-  font-family: var(--font); font-size: 13px; font-weight: 600;
-  color: var(--ios-muted); cursor: pointer;
-  transition: all 0.18s ease;
-}
-.type-btn.active {
-  background: var(--ios-blue);
-  color: #fff;
-  box-shadow: 0 3px 10px rgba(0,122,255,0.35);
-}
-.type-btn:active { transform: scale(0.95); }
+.theme-btn:active { transform: scale(0.88); }
 
-/* ── Dimension Display ── */
-.dim-grid {
-  display: grid; grid-template-columns: repeat(4,1fr); gap: 1px;
-  background: var(--ios-sep);
-  border-top: 1px solid var(--ios-sep);
-}
-.dim-cell {
-  background: var(--ios-card);
-  padding: 12px 8px; text-align: center;
-}
-.dim-cell-label { font-size: 10px; color: var(--ios-muted); font-weight: 500; letter-spacing: 0.2px; }
-.dim-cell-val {
-  font-size: 15px; font-weight: 700; color: var(--ios-blue);
-  margin-top: 3px; letter-spacing: -0.3px;
-}
+.theme-btn .icon-sun,
+.theme-btn .icon-moon { transition: opacity 0.2s, transform 0.3s; position: absolute; }
 
-/* ── Custom fields ── */
-.custom-fields { display: none; padding: 14px 16px 6px; border-top: 1px solid var(--ios-sep); }
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.field { margin-bottom: 12px; }
-.ios-label {
-  font-size: 12px; font-weight: 600; color: var(--ios-muted);
-  letter-spacing: 0.2px; margin-bottom: 6px; display: block;
-}
-.ios-input {
-  width: 100%; background: var(--ios-fill2);
-  border: 1.5px solid transparent; border-radius: var(--r-input);
-  color: var(--ios-text); font-size: 16px; font-family: var(--font);
-  font-weight: 500; padding: 11px 14px;
-  transition: all 0.15s ease; outline: none;
-  -webkit-appearance: none; appearance: none;
-}
-.ios-input:focus { border-color: var(--ios-blue); background: var(--ios-card); box-shadow: 0 0 0 4px rgba(0,122,255,0.10); }
-.ios-select {
-  width: 100%; background: var(--ios-fill2);
-  border: 1.5px solid transparent; border-radius: var(--r-input);
-  color: var(--ios-text); font-size: 16px; font-family: var(--font);
-  font-weight: 500; padding: 11px 36px 11px 14px;
-  transition: all 0.15s ease; outline: none;
-  -webkit-appearance: none; appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%23AEAEB2'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 14px center;
-}
-.ios-select:focus { border-color: var(--ios-blue); background-color: var(--ios-card); box-shadow: 0 0 0 4px rgba(0,122,255,0.10); }
+.theme-btn .icon-sun  { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-btn .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.6); }
 
-/* ── Box Cards ── */
-.box-wrap { padding: 0 16px; }
-.box-card {
-  background: var(--ios-fill2); border-radius: 14px;
-  padding: 14px; margin-bottom: 12px;
-  border: 1px solid var(--ios-sep);
+[data-theme="dark"] .theme-btn .icon-sun  { opacity: 0; transform: rotate(90deg) scale(0.6); }
+[data-theme="dark"] .theme-btn .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+/* ═══════════════════════════════════════
+   Main
+═══════════════════════════════════════ */
+.main { padding: 14px 16px; max-width: 600px; margin: 0 auto; }
+
+/* ═══════════════════════════════════════
+   Section label
+═══════════════════════════════════════ */
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--t3);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0 4px;
+  margin: 22px 0 8px;
 }
-.box-card-header {
-  display: flex; align-items: center; justify-content: space-between;
+.section-label:first-child { margin-top: 6px; }
+
+/* ═══════════════════════════════════════
+   Card
+═══════════════════════════════════════ */
+.card {
+  background: var(--surface);
+  border-radius: 20px;
   margin-bottom: 14px;
-}
-.box-badge {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 15px; font-weight: 700; color: var(--ios-text);
-}
-.box-color-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-.btn-remove {
-  background: var(--ios-red-light); border: none; border-radius: 8px;
-  color: var(--ios-red); font-size: 12px; font-weight: 600;
-  padding: 5px 12px; cursor: pointer; font-family: var(--font);
-  transition: all 0.15s; letter-spacing: 0.1px;
-}
-.btn-remove:active { background: rgba(255,59,48,0.2); transform: scale(0.96); }
-.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-
-/* ── Buttons ── */
-.btn-calc {
-  width: 100%; padding: 16px;
-  background: linear-gradient(145deg, #007AFF 0%, #0A84FF 100%);
-  color: #fff; border: none; border-radius: var(--r-btn);
-  font-size: 17px; font-weight: 700; font-family: var(--font);
-  letter-spacing: -0.2px; cursor: pointer;
-  box-shadow: 0 4px 20px rgba(0,122,255,0.40);
-  transition: all 0.18s ease; display: flex; align-items: center; justify-content: center; gap: 8px;
-  margin-bottom: 12px;
-}
-.btn-calc:active { transform: scale(0.98); box-shadow: 0 2px 10px rgba(0,122,255,0.3); }
-
-.btn-add {
-  width: 100%; padding: 13px;
-  background: var(--ios-blue-light); border: none; border-radius: var(--r-btn);
-  color: var(--ios-blue); font-size: 15px; font-weight: 600; font-family: var(--font);
-  cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px;
-  margin: 0 16px 16px; width: calc(100% - 32px);
-}
-.btn-add:active { background: rgba(0,122,255,0.18); transform: scale(0.98); }
-
-.btn-print {
-  width: 100%; padding: 13px;
-  background: var(--ios-green-light); border: none; border-radius: var(--r-btn);
-  color: var(--ios-green); font-size: 15px; font-weight: 600; font-family: var(--font);
-  cursor: pointer; transition: all 0.15s; margin-top: 10px;
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-}
-.btn-print:active { background: rgba(52,199,89,0.18); transform: scale(0.98); }
-
-/* ── Error ── */
-.error-msg {
-  background: var(--ios-red-light); border-radius: 12px;
-  padding: 13px 16px; margin-bottom: 12px;
-  font-size: 14px; color: var(--ios-red); font-weight: 500;
-  display: none; border: 1px solid rgba(255,59,48,0.2);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 0.5px solid var(--border);
 }
 
-/* ── Results ── */
-/* Stat Row */
-.stat-row {
-  display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
-  background: var(--ios-sep);
-}
-.stat-cell { background: var(--ios-card); padding: 16px 10px; text-align: center; }
-.stat-num {
-  font-size: 26px; font-weight: 800; letter-spacing: -0.8px; line-height: 1;
-}
-.stat-num.blue { color: var(--ios-blue); }
-.stat-num.green { color: var(--ios-green); }
-.stat-num.orange { color: var(--ios-orange); }
-.stat-cell-lbl { font-size: 11px; color: var(--ios-muted); margin-top: 4px; font-weight: 500; }
-
-/* Progress */
-.prog-wrap { padding: 14px 16px 16px; border-top: 1px solid var(--ios-sep); }
-.prog-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.prog-title { font-size: 13px; font-weight: 600; color: var(--ios-text2); }
-.prog-pct { font-size: 13px; font-weight: 700; color: var(--ios-blue); }
-.prog-bg { background: var(--ios-fill); border-radius: 6px; height: 8px; overflow: hidden; }
-.prog-fill {
-  height: 100%; border-radius: 6px;
-  background: linear-gradient(90deg, var(--ios-blue) 0%, var(--ios-teal) 100%);
-  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px 11px;
+  border-bottom: 0.5px solid var(--sep);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Result card header row */
-.res-card-header {
-  display: flex; align-items: center; gap: 10px;
-  padding: 14px 16px; border-bottom: 1px solid var(--ios-sep);
+.card-head-icon {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
 }
-.res-icon {
-  width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center; font-size: 15px;
-}
-.res-card-title { font-size: 15px; font-weight: 700; color: var(--ios-text); }
 
-/* Box result items */
-.box-res-item {
-  margin: 0 16px 10px; background: var(--ios-fill2); border-radius: 12px;
-  overflow: hidden; border: 1px solid var(--ios-sep);
-}
-.box-res-item:last-child { margin-bottom: 16px; }
-.box-res-header {
-  padding: 10px 14px; font-size: 13px; font-weight: 700;
-  display: flex; align-items: center; gap: 7px;
-}
-.bri-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-.box-res-row {
-  display: flex; justify-content: space-between;
-  padding: 9px 14px; border-top: 1px solid var(--ios-sep);
-}
-.brl-key { font-size: 13px; color: var(--ios-muted); font-weight: 400; }
-.brl-val { font-size: 13px; color: var(--ios-text); font-weight: 600; }
+.card-head-icon.blue   { background: linear-gradient(145deg,#007AFF,#5AC8FA); }
+.card-head-icon.teal   { background: linear-gradient(145deg,#30D158,#34C759); }
+.card-head-icon.indigo { background: linear-gradient(145deg,#5E5CE6,#AF52DE); }
+.card-head-icon.orange { background: linear-gradient(145deg,#FF9F0A,#FF6B00); }
 
-/* Summary Table */
-.tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0 16px 16px; }
-.ios-tbl { width: 100%; border-collapse: collapse; min-width: 320px; font-size: 13px; }
-.ios-tbl th {
-  background: var(--ios-fill2); color: var(--ios-muted); font-size: 11px;
-  font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
-  padding: 9px 8px; border-bottom: 1px solid var(--ios-sep); text-align: center;
+.card-head-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--t1);
+  letter-spacing: -0.2px;
+  flex: 1;
+}
+
+.chevron {
+  font-size: 11px;
+  color: var(--t4);
+  transition: transform 0.25s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.card-head.open .chevron { transform: rotate(180deg); }
+
+.card-body { padding: 16px 16px 18px; }
+.card-body.collapsed { display: none; }
+
+/* ═══════════════════════════════════════
+   Container type tabs
+═══════════════════════════════════════ */
+.type-tabs {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+  background: var(--bg2);
+  border-radius: 14px;
+  padding: 5px;
+}
+
+.type-tab {
+  border-radius: 10px;
+  padding: 9px 4px 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--t3);
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.02em;
+  border: none;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.type-tab.active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.type-tab .sub {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--t4);
+  margin-top: 2px;
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+  display: block;
+}
+.type-tab.active .sub { color: rgba(0,122,255,0.65); }
+[data-theme="dark"] .type-tab.active .sub { color: rgba(10,132,255,0.65); }
+
+/* ═══════════════════════════════════════
+   Form fields
+═══════════════════════════════════════ */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-grid.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--t3);
+  margin-bottom: 5px;
+}
+
+.field input, .field select {
+  width: 100%;
+  background: var(--bg2);
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 16px;
+  color: var(--t1);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field input:focus, .field select:focus {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,122,255,0.14);
+}
+
+[data-theme="dark"] .field input:focus,
+[data-theme="dark"] .field select:focus {
+  box-shadow: 0 0 0 3px rgba(10,132,255,0.22);
+}
+
+.field.full  { grid-column: span 2; }
+.field.full3 { grid-column: span 3; }
+
+/* ═══════════════════════════════════════
+   iOS Toggle
+═══════════════════════════════════════ */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 2px;
+}
+
+.toggle-row label {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--t1);
+}
+
+.toggle {
+  position: relative;
+  width: 51px; height: 31px;
+  flex-shrink: 0;
+}
+.toggle input { display: none; }
+
+.toggle-track {
+  position: absolute; inset: 0;
+  background: var(--bg3);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.toggle.on .toggle-track { background: var(--teal); }
+
+.toggle-knob {
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 27px; height: 27px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.24);
+  transition: left 0.25s cubic-bezier(0.25,0.46,0.45,0.94);
+  pointer-events: none;
+}
+.toggle.on .toggle-knob { left: 22px; }
+
+/* ═══════════════════════════════════════
+   Calc button
+═══════════════════════════════════════ */
+.calc-btn {
+  width: 100%;
+  background: linear-gradient(180deg, #1a8cff 0%, #0065e0 100%);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 15px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+  cursor: pointer;
+  margin-top: 14px;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(0,100,220,0.38);
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.15s, transform 0.12s, box-shadow 0.2s;
+}
+.calc-btn:active { opacity: 0.88; transform: scale(0.98); }
+
+[data-theme="dark"] .calc-btn {
+  background: linear-gradient(180deg, #1a8cff 0%, #0071e3 100%);
+  box-shadow: 0 4px 18px rgba(0,113,227,0.42);
+}
+
+/* ═══════════════════════════════════════
+   Result section
+═══════════════════════════════════════ */
+.result-section { display: none; }
+.result-section.visible { display: block; }
+
+/* ═══════════════════════════════════════
+   Best card — hero gradient (always vivid)
+═══════════════════════════════════════ */
+.best-card {
+  background: linear-gradient(145deg, #007AFF 0%, #5E5CE6 55%, #30D158 100%);
+  border-radius: 28px;
+  padding: 24px 20px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 32px rgba(0,122,255,0.30), 0 2px 10px rgba(94,92,230,0.18);
+  position: relative;
+  overflow: hidden;
+  border: none;
+  transition: box-shadow 0.28s;
+}
+
+[data-theme="dark"] .best-card {
+  box-shadow: 0 8px 40px rgba(0,122,255,0.36), 0 2px 12px rgba(94,92,230,0.22);
+}
+
+.best-card::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(255,255,255,0.13) 0%, transparent 70%);
+  pointer-events: none;
+}
+.best-card::after {
+  content: '';
+  position: absolute;
+  bottom: -30px; left: -20px;
+  width: 140px; height: 140px;
+  background: radial-gradient(circle, rgba(48,209,88,0.20) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.best-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255,255,255,0.72);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.best-count {
+  font-size: 64px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 2px;
+  letter-spacing: -2px;
+}
+
+.best-count span {
+  font-size: 22px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.70);
+  margin-left: 6px;
+  letter-spacing: 0;
+}
+
+#r-orient {
+  font-size: 12px;
+  color: rgba(255,255,255,0.62);
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 6px;
+}
+
+.best-stats-row {
+  display: flex;
+  margin-top: 18px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.best-stat {
+  flex: 1;
+  padding: 11px 8px;
+  text-align: center;
+  position: relative;
+}
+
+.best-stat + .best-stat::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 20%; bottom: 20%;
+  width: 0.5px;
+  background: rgba(255,255,255,0.24);
+}
+
+.best-stat .sl {
+  font-size: 10px;
+  color: rgba(255,255,255,0.58);
+  margin-bottom: 4px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.best-stat .sv {
+  font-size: 13.5px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  color: #fff;
+}
+
+.best-stat .sv.warn { color: #FFD60A; }
+.best-stat .sv.ok   { color: #ccffdd; }
+
+.progress-wrap { margin-top: 16px; }
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(255,255,255,0.62);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.progress-track {
+  height: 7px;
+  background: rgba(255,255,255,0.20);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255,255,255,0.65), #fff);
+  border-radius: 4px;
+  transition: width 0.75s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ═══════════════════════════════════════
+   Comparison table
+═══════════════════════════════════════ */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -16px;
+  padding: 0 16px;
+}
+
+table { width: 100%; min-width: 500px; border-collapse: collapse; font-size: 13px; }
+
+th {
+  background: var(--surface2);
+  color: var(--t3);
+  font-weight: 600;
+  padding: 9px 10px;
+  text-align: center;
+  border-bottom: 0.5px solid var(--sep);
   white-space: nowrap;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
 }
-.ios-tbl td { padding: 10px 8px; border-bottom: 1px solid var(--ios-sep); text-align: center; font-size: 13px; }
-.ios-tbl tr.total-row td {
-  font-weight: 700; color: var(--ios-blue); border-bottom: none;
-  border-top: 2px solid var(--ios-border);
+th:first-child { text-align: left; }
+
+td {
+  padding: 10px 10px;
+  text-align: center;
+  border-bottom: 0.5px solid var(--sep);
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--t2);
+  white-space: nowrap;
+  font-size: 12.5px;
+}
+td:first-child { text-align: left; }
+tr:last-child td { border-bottom: none; }
+
+tr.best-row-tr td { background: rgba(0,122,255,0.06); }
+[data-theme="dark"] tr.best-row-tr td { background: rgba(10,132,255,0.10); }
+tr.best-row-tr td:first-child { color: var(--accent); font-weight: 600; }
+
+.best-badge {
+  display: inline-block;
+  background: linear-gradient(135deg,#007AFF,#5E5CE6);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 20px;
+  margin-left: 5px;
+  vertical-align: middle;
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
 }
 
-/* Canvas */
-.canvas-wrap { padding: 0 16px 16px; }
-.canvas-lbl { font-size: 12px; font-weight: 600; color: var(--ios-muted); letter-spacing: 0.2px; margin-bottom: 8px; text-transform: uppercase; }
-canvas {
-  display: block; border-radius: 12px;
-  border: 1px solid var(--ios-border);
-  background: var(--canvas-bg); margin-bottom: 12px; max-width: 100%;
-  transition: background 0.3s ease, border-color 0.3s ease;
+.warn-text { color: var(--warn) !important; font-weight: 600; }
+.ok-text   { color: var(--ok)   !important; font-weight: 600; }
+
+/* ═══════════════════════════════════════
+   View tabs — segmented control
+═══════════════════════════════════════ */
+/* 3D view controls */
+#d3-canvas { touch-action: none; cursor: grab; }
+#d3-canvas:active { cursor: grabbing; }
+.d3-bar { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.d3-btn {
+  border:none; background:var(--bg2); color:var(--t2);
+  border-radius:8px; padding:7px 10px; font-size:12px; font-weight:500;
+  cursor:pointer; font-family:'Noto Sans TC',sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.d3-btn:active { transform: scale(0.95); }
+.d3-slider { display:flex; align-items:center; gap:10px; margin-top:10px; font-size:12px; color:var(--t3); }
+.d3-slider span:first-child { width:78px; flex-shrink:0; }
+.d3-slider input { flex:1; accent-color: var(--accent); }
+.d3-slider b { width:64px; text-align:right; font-family:'JetBrains Mono',monospace; color:var(--t1); font-weight:600; }
+.d3-hint { font-size:11px; color:var(--t3); margin-top:8px; }
+
+.view-tabs {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  margin-bottom: 14px;
+  background: var(--bg2);
+  border-radius: 10px;
+  padding: 3px;
+  border: 0.5px solid var(--border);
 }
 
-/* Legend */
-.legend { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 16px; }
-.legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ios-muted); font-weight: 500; }
-.legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.vtab {
+  border-radius: 8px;
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--t3);
+  cursor: pointer;
+  transition: all 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
 
-/* Inline card section divider */
-.card-sep { height: 1px; background: var(--ios-sep); }
+.vtab.active {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
 
-/* Colored accent strips */
-.strip-blue  { background: linear-gradient(90deg, var(--ios-blue) 0%, var(--ios-teal) 100%); height: 3px; }
-.strip-green { background: linear-gradient(90deg, var(--ios-green) 0%, #30D158 100%); height: 3px; }
-.strip-orange{ background: linear-gradient(90deg, var(--ios-orange) 0%, #FF6B00 100%); height: 3px; }
-.strip-purple{ background: linear-gradient(90deg, var(--ios-purple) 0%, var(--ios-indigo) 100%); height: 3px; }
+.view-panel { display: none; }
+.view-panel.active { display: block; }
 
+.canvas-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--canvas-bg);
+  border-radius: 10px;
+  padding: 10px 10px 6px;
+  border: 0.5px solid var(--border);
+}
+
+canvas { display: block; }
+
+.view-title {
+  font-size: 12px;
+  color: var(--t3);
+  margin-bottom: 8px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+#info-detail {
+  font-size: 13px;
+  color: var(--t2);
+  line-height: 1.9;
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--surface2);
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 0.5px solid var(--border);
+  letter-spacing: 0.01em;
+}
+
+/* ═══════════════════════════════════════
+   Print
+═══════════════════════════════════════ */
 @media print {
-  body { background: #fff; }
-  .nav-bar,.btn-calc,.btn-add,.btn-remove,.btn-print { display: none !important; }
-  .ios-card,.box-card { box-shadow: none; border: 1px solid #ddd; }
-  canvas { border: 1px solid #ccc; }
+  .header, .input-section, .calc-btn, .view-tabs, .canvas-wrap { display: none !important; }
+  body { background: white; color: #000; }
+  .best-card { border: 1px solid #ccc; background: #f9f9f9; }
+}
+
+/* ═══════════════════════════════════════
+   Responsive
+═══════════════════════════════════════ */
+@media (max-width: 360px) {
+  .form-grid        { grid-template-columns: 1fr; }
+  .form-grid.cols3  { grid-template-columns: 1fr 1fr; }
+  .type-tabs        { grid-template-columns: repeat(2,1fr); }
+  .best-count       { font-size: 50px; }
+}
+
+@media (min-width: 600px) {
+  .main       { padding: 18px 20px; }
+  .card-body  { padding: 18px 20px 22px; }
+  .best-count { font-size: 72px; }
+}
+
+/* ═══════════════════════════════════════
+   Entrance animation
+═══════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card { animation: fadeUp 0.32s cubic-bezier(0.25,0.46,0.45,0.94) both; }
+.result-section.visible .best-card     { animation: fadeUp 0.35s 0.04s both; }
+.result-section.visible .card:nth-child(1) { animation-delay: 0.10s; }
+.result-section.visible .card:nth-child(2) { animation-delay: 0.16s; }
+
+/* ═══════════════════════════════════════
+   GLASSMORPHISM 玻璃擬態主題
+═══════════════════════════════════════ */
+:root, [data-theme="light"] {
+  --glass:        rgba(255,255,255,0.38);
+  --glass-strong: rgba(255,255,255,0.55);
+  --glass-soft:   rgba(255,255,255,0.22);
+  --glass-border: rgba(255,255,255,0.65);
+  --glass-edge:   rgba(255,255,255,0.90);
+  --glass-shadow: 0 8px 32px rgba(31,38,135,0.14);
+  --canvas-bg:    rgba(255,255,255,0.30);
+  --bg-grad:
+    radial-gradient(circle at 12% 18%, #a5c8ff 0, transparent 42%),
+    radial-gradient(circle at 88% 12%, #f5b8e6 0, transparent 40%),
+    radial-gradient(circle at 78% 78%, #9fe8d0 0, transparent 45%),
+    radial-gradient(circle at 18% 88%, #ffd9a8 0, transparent 42%),
+    linear-gradient(135deg, #e9efff 0%, #f6ecff 50%, #e6fbf4 100%);
+}
+[data-theme="dark"] {
+  --glass:        rgba(30,32,48,0.42);
+  --glass-strong: rgba(40,42,62,0.60);
+  --glass-soft:   rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.14);
+  --glass-edge:   rgba(255,255,255,0.22);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.45);
+  --canvas-bg:    rgba(10,12,24,0.35);
+  --bg-grad:
+    radial-gradient(circle at 12% 18%, #1e3a8a 0, transparent 45%),
+    radial-gradient(circle at 88% 12%, #6b21a8 0, transparent 42%),
+    radial-gradient(circle at 78% 80%, #0f766e 0, transparent 45%),
+    radial-gradient(circle at 15% 90%, #9a3412 0, transparent 40%),
+    linear-gradient(135deg, #0b1020 0%, #140b24 50%, #06161a 100%);
+}
+
+/* 背景：固定的彩色光暈，讓玻璃有東西可以「透」 */
+body { background: transparent; }
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1;
+  background: var(--bg-grad);
+  background-attachment: fixed;
+}
+
+/* 共用玻璃質感 */
+.header,
+.card,
+.canvas-wrap,
+#info-detail {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-edge);
+}
+.header { border-width: 0 0 1px 0; background: var(--glass-strong); }
+.card   { border-radius: 22px; }
+.card-head { border-bottom: 1px solid var(--glass-border); }
+
+/* 分段切換鈕（貨櫃類型、視圖分頁） */
+.type-tabs, .view-tabs {
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.type-tab.active, .vtab.active {
+  background: var(--glass-strong);
+  box-shadow: 0 4px 14px rgba(31,38,135,0.12), inset 0 1px 0 var(--glass-edge);
+}
+
+/* 輸入欄位 */
+.field input, .field select {
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.field input:focus, .field select:focus { background: var(--glass-strong); }
+
+/* 3D 控制按鈕、主題按鈕 */
+.d3-btn, .theme-btn {
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.toggle-track { background: var(--glass-strong); border: 1px solid var(--glass-border); }
+
+/* 計算按鈕：帶光澤的半透明藍 */
+.calc-btn {
+  background: linear-gradient(180deg, rgba(26,140,255,0.88), rgba(0,101,224,0.88));
+  border: 1px solid rgba(255,255,255,0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* 最佳結果卡：彩色玻璃 */
+.best-card,
+[data-theme="dark"] .best-card {
+  background: linear-gradient(145deg, rgba(0,122,255,0.72) 0%, rgba(94,92,230,0.68) 55%, rgba(48,209,88,0.62) 100%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.45);
+  box-shadow: 0 10px 36px rgba(31,38,135,0.25), inset 0 1px 0 rgba(255,255,255,0.55);
+}
+.best-stats-row { border: 1px solid rgba(255,255,255,0.25); }
+
+/* 表格 */
+th { background: var(--glass-soft); border-bottom: 1px solid var(--glass-border); }
+td { border-bottom: 1px solid var(--glass-border); }
+
+/* 不支援毛玻璃的瀏覽器：改用較不透明的底色，確保文字看得清楚 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header, .card, .canvas-wrap, #info-detail { background: var(--surface); }
+}
+/* ═══════════════════════════════════════
+   RESPONSIVE 響應式版面
+   手機 < 700px：直式單欄
+   平板 700–1023px：單欄加寬
+   電腦 ≥ 1024px：橫式（左：輸入／右：結果）
+   大螢幕 ≥ 1400px：結果區再分左右兩欄
+═══════════════════════════════════════ */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .header-inner, .main { max-width: 780px; }
+  .main { padding: 18px 24px; }
+}
+
+@media (min-width: 1024px) {
+  .header { padding: 14px 28px 12px; }
+  .header-inner { max-width: 1480px; }
+  .header h1 { font-size: 18px; }
+
+  .main {
+    max-width: 1480px;
+    padding: 22px 28px 28px;
+    display: grid;
+    grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+  }
+
+  /* 左欄：輸入區固定在畫面上，捲動結果時一直看得到 */
+  .col-input {
+    position: sticky;
+    top: 80px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    margin: 0 -8px;
+    padding: 0 8px 12px;
+    scrollbar-width: thin;
+  }
+
+  /* 右欄：結果區 */
+  .result-section.visible { display: block; }
+  .result-section .section-label:first-child { margin-top: 6px; }
+  .best-count { font-size: 76px; }
+  .card-body { padding: 18px 22px 22px; }
+  .vtab { font-size: 13px; padding: 9px 4px; }
+}
+
+@media (min-width: 1400px) {
+  .result-section.visible {
+    display: grid;
+    grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.35fr);
+    gap: 0 22px;
+    align-items: start;
+  }
+  .res-table .section-label { margin-top: 6px; }
+  .res-view { grid-column: 1 / -1; }
+}
+
+/* ═══════════════════════════════════════
+   修正與補強（BUG 修復版）
+═══════════════════════════════════════ */
+/* 底色後備：整頁截圖、捲到底或舊瀏覽器都不會出現白邊／黑邊 */
+html { background: #eef0fb; }
+html[data-theme="dark"] { background: #0b1020; }
+html, body { overflow-x: hidden; }
+
+/* 翻轉開關的小說明 */
+.toggle-row label { display: flex; flex-direction: column; line-height: 1.25; }
+.rot-sub { font-size: 10.5px; color: var(--t3); font-weight: 400; margin-top: 2px; }
+.toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 16px; }
+
+/* 輸入錯誤提示 */
+.field input.invalid { border-color: var(--warn) !important; box-shadow: 0 0 0 3px rgba(255,59,48,0.15); }
+.calc-msg { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+  font-size: 13px; line-height: 1.5; color: var(--warn);
+  background: rgba(255,59,48,0.10); border: 1px solid rgba(255,59,48,0.28); }
+.calc-msg.show { display: block; }
+
+/* 表格註記 */
+.table-note { display: none; margin-top: 10px; font-size: 11.5px; color: var(--t3); line-height: 1.5; }
+
+/* 圖面置中（前視圖較窄時不會靠左） */
+.canvas-wrap canvas { margin: 0 auto; max-width: 100%; }
+
+/* 3D 控制列在窄手機不擠 */
+@media (max-width: 380px) {
+  .d3-btn { padding: 7px 8px; font-size: 11.5px; }
+  .d3-slider span:first-child { width: 64px; }
+  .d3-slider b { width: 48px; }
+  .vtab { font-size: 11px; padding: 8px 2px; }
+  .best-stat .sv { font-size: 12px; }
+}
+
+/* ── 手機：比較表改成卡片式，不用左右滑 ── */
+@media (max-width: 599px) {
+  .table-wrap { margin: 0; padding: 0; overflow: visible; }
+  table { min-width: 0; }
+  thead { display: none; }
+  table, tbody { display: block; width: 100%; }
+  tbody tr {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px;
+    padding: 10px 12px; margin-bottom: 10px; border-radius: 14px;
+    background: var(--glass-soft); border: 1px solid var(--glass-border);
+  }
+  tbody tr:last-child { margin-bottom: 0; }
+  tbody td {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 4px 0; border: none !important; text-align: right; white-space: normal;
+    background: transparent !important;
+  }
+  tbody td::before {
+    content: attr(data-label); color: var(--t3); font-size: 11px;
+    font-family: 'Noto Sans TC','Microsoft JhengHei',sans-serif; margin-right: 8px; text-align: left;
+  }
+  tbody td:first-child { grid-column: 1 / -1; justify-content: flex-start; font-size: 14px; font-weight: 600;
+    color: var(--t1); padding-bottom: 6px; margin-bottom: 2px; border-bottom: 1px solid var(--glass-border) !important; }
+  tbody td:first-child::before { content: none; }
+  tbody tr.best-row-tr { background: rgba(0,122,255,0.10); border-color: rgba(0,122,255,0.35); }
+}
+
+/* ── 電腦：左欄寬度隨螢幕縮放，1024 寬時右側表格不再被擠 ── */
+@media (min-width: 1024px) {
+  .main { grid-template-columns: clamp(320px, 27vw, 400px) minmax(0, 1fr); }
+  .col-input .section-label { margin: 16px 0 8px; }
+  .col-input .section-label:first-child { margin-top: 6px; }
+  .col-input .card-body { padding: 14px 18px 16px; }
+  .col-input .field input { padding: 9px 12px; }
+  .col-input .form-grid { gap: 8px; }
+  .col-input .type-tabs { margin-bottom: 12px; }
+}
+/* 螢幕夠高才固定左欄；矮螢幕（如 1366×768）改為一般捲動，計算按鈕不會被切掉 */
+@media (min-width: 1024px) and (max-height: 759px) {
+  .col-input { position: static; max-height: none; overflow: visible; }
+}
+
+/* ── 列印：白底、只印結果 ── */
+@media print {
+  html, body { background: #fff !important; }
+  body::before { display: none; }
+  .main { display: block !important; max-width: none; padding: 0; }
+  .col-input, .res-view, .calc-msg { display: none !important; }
+  .result-section.visible { display: block !important; }
+  .card, .best-card { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none !important;
+    background: #fff !important; border: 1px solid #bbb !important; }
+  .best-card *, .card * { color: #000 !important; }
+  .table-wrap { overflow: visible; }
+}
+
+/* 深色模式：選中的分頁加上淡藍底與藍框，更容易辨識 */
+[data-theme="dark"] .type-tab.active,
+[data-theme="dark"] .vtab.active {
+  background: rgba(10,132,255,0.20);
+  box-shadow: inset 0 0 0 1px rgba(10,132,255,0.55), 0 4px 14px rgba(0,0,0,0.35);
+}
+.type-tab:focus-visible, .vtab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* ═══════════════════════════════════════
+   裝載示意圖：膠囊分頁（參考圖樣式）
+═══════════════════════════════════════ */
+.card-head-icon.soft { background: rgba(94,92,230,0.14); font-size: 17px; }
+[data-theme="dark"] .card-head-icon.soft { background: rgba(140,138,255,0.22); }
+.view-card .card-head-title { font-size: 17px; font-weight: 700; }
+
+.view-tabs {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  background: transparent !important; border: none !important; padding: 0;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  margin-bottom: 16px;
+}
+.vtab {
+  flex: 0 0 auto;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.02em;
+  font-family: 'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif;
+  color: var(--t2);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 1px 3px rgba(31,38,135,0.06);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background .18s, color .18s, box-shadow .18s, transform .12s;
+}
+.vtab:hover { background: rgba(255,255,255,0.75); }
+[data-theme="dark"] .vtab:hover { background: rgba(255,255,255,0.10); }
+.vtab:active { transform: scale(0.96); }
+.vtab.active,
+[data-theme="dark"] .vtab.active {
+  background: #007AFF; color: #fff; border-color: #007AFF;
+  box-shadow: 0 4px 14px rgba(0,122,255,0.35);
+}
+
+/* 裝載明細（原「說明」分頁，改為可展開區塊） */
+.info-box { margin-top: 14px; }
+.info-box summary {
+  cursor: pointer; list-style: none; user-select: none;
+  font-size: 13px; font-weight: 600; color: var(--t2);
+  padding: 9px 14px; border-radius: 10px;
+  background: var(--glass-soft); border: 1px solid var(--glass-border);
+}
+.info-box summary::-webkit-details-marker { display: none; }
+.info-box summary::before { content: '▸ '; color: var(--t3); }
+.info-box[open] summary::before { content: '▾ '; }
+.info-box #info-detail { margin-top: 8px; }
+
+/* 窄手機：膠囊縮小，五顆盡量一排 */
+@media (max-width: 420px) {
+  .view-tabs { gap: 6px; }
+  .vtab { padding: 8px 12px; font-size: 13px; }
+}
+@media (min-width: 1024px) {
+  .vtab { padding: 9px 22px; font-size: 14px; }
+}
+/* ═══════════════════════════════════════
+   按鈕統一：選中／按下 = 藍底白字
+═══════════════════════════════════════ */
+/* 貨櫃類型（20GP／40GP／40HQ／45HQ） */
+.type-tab { transition: background .18s, color .18s, box-shadow .18s, transform .12s; }
+.type-tab:hover:not(.active) { background: rgba(0,122,255,0.08); color: var(--accent); }
+.type-tab:active { transform: scale(0.96); }
+.type-tab.active,
+[data-theme="dark"] .type-tab.active {
+  background: #007AFF !important; color: #fff !important;
+  box-shadow: 0 4px 14px rgba(0,122,255,0.35) !important;
+}
+.type-tab.active .sub,
+[data-theme="dark"] .type-tab.active .sub { color: rgba(255,255,255,0.82) !important; }
+
+/* 3D 控制鈕（重設視角／放大／縮小）：膠囊外型，滑過淡藍、按下藍底白字 */
+.d3-btn {
+  border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 600;
+  color: var(--t2); background: var(--glass-strong); border: 1px solid var(--glass-border);
+  transition: background .15s, color .15s, box-shadow .15s, transform .12s;
+}
+.d3-btn:hover { background: rgba(0,122,255,0.10); color: var(--accent); border-color: rgba(0,122,255,0.35); }
+.d3-btn:active, .d3-btn.pressed {
+  background: #007AFF; color: #fff; border-color: #007AFF;
+  box-shadow: 0 4px 12px rgba(0,122,255,0.35); transform: scale(0.96);
+}
+
+/* 裝載明細：展開時藍底白字 */
+.info-box summary { transition: background .18s, color .18s; }
+.info-box summary:hover { color: var(--accent); }
+.info-box[open] summary { background: #007AFF; color: #fff; border-color: #007AFF; }
+.info-box[open] summary::before { color: rgba(255,255,255,0.85); }
+
+/* 主題切換鈕：滑過淡藍 */
+.theme-btn:hover { background: rgba(0,122,255,0.12); }
+
+/* 鍵盤操作時的焦點框 */
+.d3-btn:focus-visible, .info-box summary:focus-visible, .theme-btn:focus-visible, .calc-btn:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+@media (max-width: 380px) {
+  .d3-btn { padding: 7px 12px; font-size: 12.5px; }
 }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<div class="nav-bar">
-  <div class="nav-inner">
-    <div class="nav-icon">🚢</div>
-    <div>
-      <div class="nav-title">多箱型貨櫃裝載計算系統</div>
-      <div class="nav-sub">MULTI-BOX CONTAINER LOADING OPTIMIZER</div>
+<!-- ══════════ HEADER ══════════ -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-icon">📦</div>
+    <div class="header-text">
+      <h1>貨櫃裝載計算表</h1>
+      <p>Container Loading Calculator</p>
     </div>
-    <div class="nav-spacer"></div>
-    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="切換深淺色模式">
-      <div class="theme-toggle-knob" id="theme-knob">☀️</div>
+    <button class="theme-btn" onclick="toggleTheme()" title="切換深色／淺色" aria-label="切換主題">
+      <span class="icon-sun">☀️</span>
+      <span class="icon-moon">🌙</span>
     </button>
   </div>
 </div>
 
 <div class="main">
+<div class="col-input">
 
-  <!-- SECTION 1 -->
+  <!-- ══════════ 貨櫃規格 ══════════ -->
   <div class="section-label">貨櫃規格</div>
-  <div class="ios-card">
-    <div class="strip-blue"></div>
-    <div style="padding:14px 16px 0;">
-      <div style="font-size:13px;color:var(--ios-muted);font-weight:600;margin-bottom:10px;">選擇貨櫃類型</div>
+  <div class="card input-section">
+    <div class="card-head open" onclick="toggleCard(this)">
+      <div class="card-head-icon blue">🚢</div>
+      <span class="card-head-title">貨櫃設置</span>
+      <span class="chevron">▼</span>
     </div>
-    <div class="type-scroll">
-      <div class="type-btn active" onclick="selectType('20GP',this)">20GP</div>
-      <div class="type-btn" onclick="selectType('40GP',this)">40GP</div>
-      <div class="type-btn" onclick="selectType('40HQ',this)">40HQ</div>
-      <div class="type-btn" onclick="selectType('45HQ',this)">45HQ</div>
-      <div class="type-btn" onclick="selectType('custom',this)">自訂</div>
-    </div>
-    <div class="dim-grid">
-      <div class="dim-cell"><div class="dim-cell-label">長 (mm)</div><div class="dim-cell-val" id="d-len">5898</div></div>
-      <div class="dim-cell"><div class="dim-cell-label">寬 (mm)</div><div class="dim-cell-val" id="d-wid">2352</div></div>
-      <div class="dim-cell"><div class="dim-cell-label">高 (mm)</div><div class="dim-cell-val" id="d-hei">2393</div></div>
-      <div class="dim-cell"><div class="dim-cell-label">載重 (kg)</div><div class="dim-cell-val" id="d-wgt">28000</div></div>
-    </div>
-    <!-- hidden canonical -->
-    <input type="hidden" id="c-len" value="5898">
-    <input type="hidden" id="c-wid" value="2352">
-    <input type="hidden" id="c-hei" value="2393">
-    <input type="hidden" id="c-wgt" value="28000">
-    <div class="custom-fields" id="custom-fields">
-      <div class="grid-2">
-        <div class="field"><label class="ios-label">長度 (mm)</label><input type="number" class="ios-input" id="ci-len" value="5898" min="1" oninput="syncCustom()"></div>
-        <div class="field"><label class="ios-label">寬度 (mm)</label><input type="number" class="ios-input" id="ci-wid" value="2352" min="1" oninput="syncCustom()"></div>
-        <div class="field"><label class="ios-label">高度 (mm)</label><input type="number" class="ios-input" id="ci-hei" value="2393" min="1" oninput="syncCustom()"></div>
-        <div class="field"><label class="ios-label">最大載重 (kg)</label><input type="number" class="ios-input" id="ci-wgt" value="28000" min="1" oninput="syncCustom()"></div>
+    <div class="card-body">
+      <div class="type-tabs">
+        <div class="type-tab" data-type="20GP" onclick="selectType(this)">
+          20GP<span class="sub">標準</span>
+        </div>
+        <div class="type-tab" data-type="40GP" onclick="selectType(this)">
+          40GP<span class="sub">標準</span>
+        </div>
+        <div class="type-tab active" data-type="40HQ" onclick="selectType(this)">
+          40HQ<span class="sub">最常用</span>
+        </div>
+        <div class="type-tab" data-type="45HQ" onclick="selectType(this)">
+          45HQ<span class="sub">加長</span>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>長度 (cm)</label>
+          <input type="number" id="c-len" value="1201" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label>寬度 (cm)</label>
+          <input type="number" id="c-wid" value="234" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label>高度 (cm)</label>
+          <input type="number" id="c-hgt" value="269" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label>最大載重 (kg)</label>
+          <input type="number" id="c-wgt" value="26000" inputmode="decimal">
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- SECTION 2 -->
-  <div class="section-label">成品箱資料</div>
-  <div class="ios-card">
-    <div class="strip-green"></div>
-    <div style="padding:14px 16px 0;">
-      <div style="font-size:13px;color:var(--ios-muted);font-weight:600;margin-bottom:12px;">箱型配置</div>
+  <!-- ══════════ 箱子規格 ══════════ -->
+  <div class="section-label">箱子規格</div>
+  <div class="card input-section">
+    <div class="card-head open" onclick="toggleCard(this)">
+      <div class="card-head-icon teal">📫</div>
+      <span class="card-head-title">成品箱尺寸</span>
+      <span class="chevron">▼</span>
     </div>
-    <div class="box-wrap" id="box-types"></div>
-    <button class="btn-add" onclick="addBoxType()">＋ 新增箱型</button>
+    <div class="card-body">
+      <div class="form-grid cols3">
+        <div class="field">
+          <label>長 (cm)</label>
+          <input type="number" id="b-len" value="60" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label>寬 (cm)</label>
+          <input type="number" id="b-wid" value="40" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label>高 (cm)</label>
+          <input type="number" id="b-hgt" value="30" inputmode="decimal">
+        </div>
+      </div>
+      <div class="form-grid" style="margin-top:12px">
+        <div class="field">
+          <label>每箱重量 (kg)</label>
+          <input type="number" id="b-wgt" value="15" inputmode="decimal">
+        </div>
+        <div class="field" style="display:flex;flex-direction:column;justify-content:flex-end;">
+          <div class="toggle-row" style="padding-top:0">
+            <label for="allow-rot" title="開啟：可側放、倒放（6 種方向）&#10;關閉：箱子保持正面朝上，只能水平轉 90°">允許翻轉<small class="rot-sub" id="rot-sub">可側放／倒放</small></label>
+            <div class="toggle on" id="rot-toggle" onclick="toggleRot(this)">
+              <input type="checkbox" id="allow-rot" checked="">
+              <div class="toggle-track"></div>
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="calc-btn" onclick="calculate()">
+        <span>⚡</span> 計算裝載方案
+      </button>
+      <div class="calc-msg" id="calc-msg" role="alert" aria-live="polite"></div>
+    </div>
   </div>
 
-  <!-- Error -->
-  <div class="error-msg" id="error-msg"></div>
+</div><!-- /col-input -->
 
-  <!-- CALCULATE BUTTON -->
-  <button class="btn-calc" onclick="calculate()">
-    <span>⚡</span> 計算最佳裝載方案
-  </button>
+  <!-- ══════════ RESULTS ══════════ -->
+  <div class="result-section visible" id="result-section">
 
-  <!-- Results -->
-  <div id="results" style="display:none;">
-
-    <div class="section-label">裝載摘要</div>
-    <div class="ios-card">
-      <div class="strip-blue"></div>
-      <div class="stat-row">
-        <div class="stat-cell">
-          <div class="stat-num blue" id="res-total-boxes">—</div>
-          <div class="stat-cell-lbl">總裝箱數</div>
+    <div class="res-best">
+    <div class="section-label">最佳裝載結果</div>
+    <div class="best-card">
+      <div class="best-label">✦ 最佳裝載方案</div>
+      <div class="best-count" id="r-count">840<span>箱</span></div>
+      <div id="r-orient">擺放方式：長×高×寬  ／  箱子尺寸：60×30×40 cm</div>
+      <div class="best-stats-row">
+        <div class="best-stat">
+          <div class="sl">擺放軸向</div>
+          <div class="sv" id="r-axis">20×7×6</div>
         </div>
-        <div class="stat-cell">
-          <div class="stat-num green" id="res-util">—</div>
-          <div class="stat-cell-lbl">空間利用率</div>
+        <div class="best-stat">
+          <div class="sl">總重量</div>
+          <div class="sv" id="r-weight">12600 kg</div>
         </div>
-        <div class="stat-cell">
-          <div class="stat-num orange" id="res-weight">—</div>
-          <div class="stat-cell-lbl">總重量 kg</div>
+        <div class="best-stat">
+          <div class="sl">過重狀態</div>
+          <div class="sv ok" id="r-overw">✔ 正常</div>
         </div>
       </div>
-      <div class="prog-wrap">
-        <div class="prog-header">
-          <div class="prog-title">空間利用率</div>
-          <div class="prog-pct" id="res-util-txt">0%</div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>空間利用率</span>
+          <span id="r-util">80.0%</span>
         </div>
-        <div class="prog-bg"><div class="prog-fill" id="progress-bar" style="width:0%"></div></div>
-      </div>
-    </div>
-
-    <div class="section-label">各箱型裝載明細</div>
-    <div class="ios-card">
-      <div class="strip-green"></div>
-      <div id="box-results" style="padding-top:10px;"></div>
-    </div>
-
-    <div class="section-label">彙總表</div>
-    <div class="ios-card">
-      <div class="strip-orange"></div>
-      <div class="tbl-wrap" style="padding-top:14px;">
-        <table class="ios-tbl">
-          <thead><tr><th>箱型尺寸</th><th>裝入量</th><th>重量(kg)</th><th>體積(m³)</th><th>利用率</th></tr></thead>
-          <tbody id="summary-body"></tbody>
-        </table>
+        <div class="progress-track">
+          <div class="progress-fill" id="r-prog" style="width: 80%;"></div>
+        </div>
       </div>
     </div>
 
-    <div class="section-label">裝載示意圖</div>
-    <div class="ios-card">
-      <div class="strip-purple"></div>
-      <div class="canvas-wrap" style="padding-top:14px;">
-        <div class="canvas-lbl">頂視圖（俯瞰 長×寬）</div>
-        <canvas id="top-view"></canvas>
-        <div class="canvas-lbl">側視圖（側面 長×高）</div>
-        <canvas id="side-view"></canvas>
+    </div><!-- /res-best -->
+
+    <div class="res-table">
+    <div class="section-label">方案比較</div>
+    <div class="card">
+      <div class="card-head open" onclick="toggleCard(this)">
+        <div class="card-head-icon orange">📊</div>
+        <span class="card-head-title">所有方案比較</span>
+        <span class="chevron">▼</span>
       </div>
-      <div class="legend" id="legend"></div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>方向</th><th>尺寸</th><th>長×寬×高</th>
+                <th>總箱</th><th>重量(kg)</th><th>利用率</th><th>狀態</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+        <div class="table-note" id="table-note">* 空間裝滿會超過最大載重，箱數已依載重上限減少（滑鼠移到 * 可看空間可放箱數）。</div>
+      </div>
     </div>
 
-    <button class="btn-print" onclick="window.print()">🖨️ 列印報告</button>
-  </div>
+    </div><!-- /res-table -->
 
-</div><!-- .main -->
+    <div class="res-view">
+    <div class="card view-card">
+      <div class="card-head open" onclick="toggleCard(this)">
+        <div class="card-head-icon soft">🗺️</div>
+        <span class="card-head-title">裝載示意圖</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="view-tabs" role="tablist" aria-label="視圖切換">
+          <button type="button" class="vtab active" role="tab" aria-selected="true"  data-view="3d"    onclick="switchView(this)">3D 互動</button>
+          <button type="button" class="vtab"        role="tab" aria-selected="false" data-view="iso"   onclick="switchView(this)">等角圖</button>
+          <button type="button" class="vtab"        role="tab" aria-selected="false" data-view="top"   onclick="switchView(this)">俯視</button>
+          <button type="button" class="vtab"        role="tab" aria-selected="false" data-view="side"  onclick="switchView(this)">側視</button>
+          <button type="button" class="vtab"        role="tab" aria-selected="false" data-view="front" onclick="switchView(this)">門端</button>
+        </div>
+
+        <!-- 3D 互動 -->
+        <div class="view-panel active" id="v-3d" role="tabpanel">
+          <div class="view-title">3D 互動 — 拖曳旋轉、滾輪縮放，可模擬裝櫃順序</div>
+          <div class="canvas-wrap"><canvas id="d3-canvas"></canvas></div>
+          <div class="d3-bar">
+            <button type="button" class="d3-btn" onclick="reset3DView()">↺ 重設視角</button>
+            <button type="button" class="d3-btn" onclick="zoom3D(1.2)">＋ 放大</button>
+            <button type="button" class="d3-btn" onclick="zoom3D(1/1.2)">－ 縮小</button>
+          </div>
+          <div class="d3-slider">
+            <span>裝到第幾排</span>
+            <input type="range" id="d3-rows" min="1" max="1" value="1" oninput="draw3D()">
+            <b id="d3-rows-v">-</b>
+          </div>
+          <div class="d3-slider">
+            <span>顯示層數</span>
+            <input type="range" id="d3-layers" min="1" max="1" value="1" oninput="draw3D()">
+            <b id="d3-layers-v">-</b>
+          </div>
+          <div class="d3-hint">排數從櫃底（最內側）往櫃門方向算；同一層的箱子顏色相同。</div>
+        </div>
+
+        <!-- 等角圖 -->
+        <div class="view-panel" id="v-iso" role="tabpanel">
+          <div class="view-title">等角圖 — 標準等角投影（固定視角），適合截圖放進報告</div>
+          <div class="canvas-wrap"><canvas id="iso-canvas"></canvas></div>
+        </div>
+
+        <!-- 俯視 -->
+        <div class="view-panel" id="v-top" role="tabpanel">
+          <div class="view-title">俯視圖 — 長 × 寬（從上往下看，每層排法）</div>
+          <div class="canvas-wrap"><canvas id="top-canvas"></canvas></div>
+        </div>
+
+        <!-- 側視 -->
+        <div class="view-panel" id="v-side" role="tabpanel">
+          <div class="view-title">側視圖 — 長 × 高（從側面看，排數與層數）</div>
+          <div class="canvas-wrap"><canvas id="side-canvas"></canvas></div>
+        </div>
+
+        <!-- 門端 -->
+        <div class="view-panel" id="v-front" role="tabpanel">
+          <div class="view-title">門端視圖 — 寬 × 高（打開櫃門看進去）</div>
+          <div class="canvas-wrap"><canvas id="front-canvas"></canvas></div>
+        </div>
+
+        <details class="info-box">
+          <summary>裝載明細</summary>
+          <div id="info-detail">貨櫃類型：40HQ<br>
+貨櫃內尺寸：1201 × 234 × 269 cm<br>
+最大載重：26000 kg<br>
+─────────────────<br>
+箱子尺寸：60 × 40 × 30 cm<br>
+每箱重量：15 kg<br>
+允許翻轉：是<br>
+─────────────────<br>
+最佳方案裝載：840 箱<br>
+擺放方式：長×高×寬<br>
+軸向排列：20×7×6（長×寬×高）<br>
+總重量：12600 kg<br>
+空間利用率：80.0%</div>
+        </details>
+      </div>
+    </div>
+
+    </div><!-- /res-view -->
+  </div><!-- /result-section -->
+</div><!-- /main -->
 
 <script>
-const CONTAINER_PRESETS = {
-  '20GP': { length:5898,  width:2352, height:2393, weight:28000 },
-  '40GP': { length:12032, width:2352, height:2393, weight:30480 },
-  '40HQ': { length:12032, width:2352, height:2698, weight:30480 },
-  '45HQ': { length:13716, width:2352, height:2698, weight:32500 }
-};
-const COLORS = ['#007AFF','#34C759','#FF9500','#AF52DE','#FF3B30','#5AC8FA','#FF2D55','#5856D6'];
-
-let currentType = '20GP';
-let boxSerial = 0;
-
-function selectType(type, el) {
-  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  currentType = type;
-  if (type === 'custom') {
-    document.getElementById('custom-fields').style.display = 'block';
-    syncCustom();
-  } else {
-    document.getElementById('custom-fields').style.display = 'none';
-    const c = CONTAINER_PRESETS[type];
-    document.getElementById('c-len').value = c.length;
-    document.getElementById('c-wid').value = c.width;
-    document.getElementById('c-hei').value = c.height;
-    document.getElementById('c-wgt').value = c.weight;
-    document.getElementById('ci-len').value = c.length;
-    document.getElementById('ci-wid').value = c.width;
-    document.getElementById('ci-hei').value = c.height;
-    document.getElementById('ci-wgt').value = c.weight;
-    document.getElementById('d-len').textContent = c.length;
-    document.getElementById('d-wid').textContent = c.width;
-    document.getElementById('d-hei').textContent = c.height;
-    document.getElementById('d-wgt').textContent = c.weight;
+/* ─────────────────────────────────────
+   THEME TOGGLE
+───────────────────────────────────── */
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch(e) {}
+  // Redraw canvas with new colors if results are visible
+  if (document.getElementById('result-section').classList.contains('visible')) {
+    if (window._lastCalcState) {
+      const s = window._lastCalcState;
+      drawAll(s.best, s.cLen, s.cWid, s.cHgt);
+    }
   }
 }
 
-function syncCustom() {
-  const len = document.getElementById('ci-len').value;
-  const wid = document.getElementById('ci-wid').value;
-  const hei = document.getElementById('ci-hei').value;
-  const wgt = document.getElementById('ci-wgt').value;
-  document.getElementById('c-len').value = len;
-  document.getElementById('c-wid').value = wid;
-  document.getElementById('c-hei').value = hei;
-  document.getElementById('c-wgt').value = wgt;
-  document.getElementById('d-len').textContent = len || '—';
-  document.getElementById('d-wid').textContent = wid || '—';
-  document.getElementById('d-hei').textContent = hei || '—';
-  document.getElementById('d-wgt').textContent = wgt || '—';
+// Restore saved theme
+(function() {
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    else if (window.matchMedia('(prefers-color-scheme: dark)').matches)
+      document.documentElement.setAttribute('data-theme', 'dark');
+  } catch(e) {}
+})();
+
+// Listen for system preference change
+try {
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    if (!localStorage.getItem('theme')) {
+      document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+    }
+  });
+} catch(e) {}
+
+/* ─────────────────────────────────────
+   PRESETS & HELPERS
+───────────────────────────────────── */
+const PRESETS = {
+  '20GP': { len:590,  wid:234, hgt:238, wgt:21770 },
+  '40GP': { len:1201, wid:234, hgt:238, wgt:26760 },
+  '40HQ': { len:1201, wid:234, hgt:269, wgt:26000 },
+  '45HQ': { len:1356, wid:234, hgt:269, wgt:29000 }
+};
+
+function toggleCard(head) {
+  const body = head.nextElementSibling;
+  head.classList.toggle('open');
+  body.classList.toggle('collapsed', !head.classList.contains('open'));
+  // 收合時圖框寬度為 0；重新展開後依實際寬度重畫
+  if (head.classList.contains('open') && body.querySelector('canvas') && window._lastCalcState) {
+    const st = window._lastCalcState;
+    requestAnimationFrame(() => drawAll(st.best, st.cLen, st.cWid, st.cHgt));
+  }
 }
 
-function getContainer() {
+function selectType(el) {
+  document.querySelectorAll('.type-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const p = PRESETS[el.dataset.type];
+  document.getElementById('c-len').value = p.len;
+  document.getElementById('c-wid').value = p.wid;
+  document.getElementById('c-hgt').value = p.hgt;
+  document.getElementById('c-wgt').value = p.wgt;
+}
+
+// 手動修改貨櫃尺寸後，若與預設規格不同，改標示為「自訂」
+function syncTypeTab() {
+  const v = id => +document.getElementById(id).value;
+  const cur = { len:v('c-len'), wid:v('c-wid'), hgt:v('c-hgt'), wgt:v('c-wgt') };
+  let match = null;
+  for (const [k, p] of Object.entries(PRESETS))
+    if (p.len===cur.len && p.wid===cur.wid && p.hgt===cur.hgt && p.wgt===cur.wgt) { match = k; break; }
+  document.querySelectorAll('.type-tab').forEach(t =>
+    t.classList.toggle('active', t.dataset.type === match));
+}
+
+function switchView(el) {
+  document.querySelectorAll('.vtab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+  document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  el.setAttribute('aria-selected', 'true');
+  document.getElementById('v-' + el.dataset.view).classList.add('active');
+}
+
+function toggleRot(el) {
+  el.classList.toggle('on');
+  const on = el.classList.contains('on');
+  document.getElementById('allow-rot').checked = on;
+  el.setAttribute('aria-checked', on);
+  document.getElementById('rot-sub').textContent = on ? '可側放／倒放' : '正面朝上，只水平轉向';
+}
+
+function showMsg(text) {
+  const m = document.getElementById('calc-msg');
+  m.textContent = text || '';
+  m.classList.toggle('show', !!text);
+}
+
+/* ─────────────────────────────────────
+   CALCULATE
+───────────────────────────────────── */
+const fmt = n => Number(n).toLocaleString('zh-TW', { maximumFractionDigits: 1 });
+const round1 = n => Math.round(n * 10) / 10;
+
+function calculate(doScroll = true) {
+  const val = id => parseFloat(document.getElementById(id).value);
+  const cLen = val('c-len'), cWid = val('c-wid'), cHgt = val('c-hgt'), cWgt = val('c-wgt');
+  const bLen = val('b-len'), bWid = val('b-wid'), bHgt = val('b-hgt'), bWgt = val('b-wgt');
+  const rot  = document.getElementById('allow-rot').checked;
+
+  // ── 輸入檢查（空白、0、負數都不接受）
+  const fields = [
+    ['c-len','貨櫃長度',cLen],['c-wid','貨櫃寬度',cWid],['c-hgt','貨櫃高度',cHgt],['c-wgt','最大載重',cWgt],
+    ['b-len','箱子長',bLen],['b-wid','箱子寬',bWid],['b-hgt','箱子高',bHgt],['b-wgt','每箱重量',bWgt]
+  ];
+  document.querySelectorAll('.field input').forEach(i => i.classList.remove('invalid'));
+  const badList = fields.filter(([, , v]) => !(v > 0) || !isFinite(v));
+  if (badList.length) {
+    badList.forEach(([id]) => document.getElementById(id).classList.add('invalid'));
+    showMsg('⚠ 請輸入大於 0 的數字：' + badList.map(b => b[1]).join('、'));
+    return;
+  }
+  showMsg('');
+
+  // ── 擺放方向：允許翻轉 = 6 種；不允許 = 保持正面朝上，只能水平轉 90°（2 種）
+  const all = [
+    { dims:[bLen,bWid,bHgt], name:'長×寬×高' },
+    { dims:[bWid,bLen,bHgt], name:'寬×長×高' },
+    { dims:[bLen,bHgt,bWid], name:'長×高×寬' },
+    { dims:[bWid,bHgt,bLen], name:'寬×高×長' },
+    { dims:[bHgt,bLen,bWid], name:'高×長×寬' },
+    { dims:[bHgt,bWid,bLen], name:'高×寬×長' }
+  ];
+  const seen = new Set();
+  const orients = (rot ? all : all.slice(0, 2)).filter(o => {   // 正方形邊時去除重複方向
+    const k = o.dims.join('×'); if (seen.has(k)) return false; seen.add(k); return true;
+  });
+
+  const EPS = 1e-9;   // 避免 234/23.4 這類小數誤差
+  const maxByWeight = Math.floor(cWgt / bWgt + EPS);
+  const results = orients.map(o => {
+    const [l, w, h] = o.dims;
+    const lc = Math.floor(cLen / l + EPS);
+    const wc = Math.floor(cWid / w + EPS);
+    const hc = Math.floor(cHgt / h + EPS);
+    const total = lc * wc * hc;                     // 空間可放箱數
+    const ow = total * bWgt > cWgt;                 // 裝滿是否超重
+    const adj = ow ? maxByWeight : total;           // 實際可裝箱數
+    const tw = adj * bWgt;                          // 實際總重
+    const util = (adj * l * w * h) / (cLen * cWid * cHgt) * 100;
+    return { name:o.name, dims:`${l}×${w}×${h}`, axis:`${lc}×${wc}×${hc}`,
+             total, tw, ow, adj, util, boxDims:[l,w,h], counts:[lc,wc,hc] };
+  });
+
+  // 箱數多者優先；同箱數時，層數少（較不壓箱）者優先
+  results.sort((a, b) => b.adj - a.adj || a.counts[2] - b.counts[2]);
+  const best = results[0];
+  window._lastCalcState = { best, cLen, cWid, cHgt };
+
+  if (best.adj === 0) showMsg('⚠ 箱子比貨櫃內尺寸還大（或單箱超過載重），一箱都裝不下，請確認尺寸。');
+
+  document.getElementById('r-count').innerHTML = `${fmt(best.adj)}<span>箱</span>`;
+  document.getElementById('r-orient').textContent =
+    `擺放方式：${best.name}  ／  箱子尺寸：${best.dims} cm` + (best.ow ? `  ／  空間可放 ${fmt(best.total)} 箱` : '');
+  document.getElementById('r-axis').textContent = best.axis;
+  document.getElementById('r-weight').textContent = `${fmt(best.tw)} kg`;
+  const owEl = document.getElementById('r-overw');
+  owEl.textContent = best.ow ? '⚠ 受載重限制' : '✔ 正常';
+  owEl.className = 'sv ' + (best.ow ? 'warn' : 'ok');
+  document.getElementById('r-util').textContent = best.util.toFixed(1) + '%';
+  document.getElementById('r-prog').style.width = Math.min(best.util, 100) + '%';
+
+  const tb = document.getElementById('results-body');
+  tb.innerHTML = '';
+  results.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    if (i === 0) tr.className = 'best-row-tr';
+    tr.innerHTML = `
+      <td data-label="方向">${r.name}${i===0?'<span class="best-badge">最佳</span>':''}</td>
+      <td data-label="尺寸">${r.dims}</td>
+      <td data-label="長×寬×高">${r.axis}</td>
+      <td data-label="總箱">${fmt(r.adj)}${r.ow?`<span class="warn-text" title="空間可放 ${r.total} 箱">*</span>`:''}</td>
+      <td data-label="重量(kg)">${fmt(r.tw)}</td>
+      <td data-label="利用率">${r.util.toFixed(1)}%</td>
+      <td data-label="狀態" class="${r.ow?'warn-text':'ok-text'}">${r.ow?'受載重限制':'正常'}</td>`;
+    tb.appendChild(tr);
+  });
+  document.getElementById('table-note').style.display = results.some(r => r.ow) ? 'block' : 'none';
+
+  const typeName = document.querySelector('.type-tab.active')?.dataset.type || '自訂';
+  document.getElementById('info-detail').innerHTML = `
+貨櫃類型：${typeName}<br>
+貨櫃內尺寸：${cLen} × ${cWid} × ${cHgt} cm<br>
+最大載重：${fmt(cWgt)} kg<br>
+─────────────────<br>
+箱子尺寸：${bLen} × ${bWid} × ${bHgt} cm<br>
+每箱重量：${bWgt} kg<br>
+允許翻轉：${rot?'是（可側放／倒放）':'否（正面朝上，只水平轉向）'}<br>
+─────────────────<br>
+最佳方案裝載：${fmt(best.adj)} 箱${best.ow?`（空間可放 ${fmt(best.total)} 箱，受載重限制）`:''}<br>
+擺放方式：${best.name}<br>
+軸向排列：${best.axis}（長×寬×高）<br>
+總重量：${fmt(best.tw)} kg<br>
+空間利用率：${best.util.toFixed(1)}%`.trim();
+
+  drawAll(best, cLen, cWid, cHgt);
+
+  const rs = document.getElementById('result-section');
+  rs.classList.add('visible');
+  if (doScroll && !isDesktop() && best.adj > 0) {
+    requestAnimationFrame(() => setTimeout(() => rs.scrollIntoView({ behavior:'smooth', block:'start' }), 80));
+  }
+}
+
+/* ─────────────────────────────────────
+   DRAW CANVAS  (theme-aware)
+───────────────────────────────────── */
+function getThemeColors() {
+  const s = getComputedStyle(document.documentElement);
   return {
-    length: parseInt(document.getElementById('c-len').value) || 0,
-    width:  parseInt(document.getElementById('c-wid').value) || 0,
-    height: parseInt(document.getElementById('c-hei').value) || 0,
-    weight: parseInt(document.getElementById('c-wgt').value) || 0
+    bg:     s.getPropertyValue('--canvas-bg').trim()     || '#f2f2f7',
+    title:  s.getPropertyValue('--canvas-title').trim()  || '#1c1c1e',
+    axis:   s.getPropertyValue('--canvas-axis').trim()   || '#636366',
+    corner: s.getPropertyValue('--canvas-corner').trim() || '#1c1c1e',
   };
 }
 
-function getBoxCount() {
-  return document.querySelectorAll('.box-card').length;
-}
+function drawAll(result, cLen, cWid, cHgt) {
+  const [bLen, bWid, bHgt] = result.boxDims;
+  const [lc, wc, hc]       = result.counts;
+  const TC = getThemeColors();
 
-function addBoxType() {
-  boxSerial++;
-  const serial = boxSerial;
-  const wrap = document.getElementById('box-types');
-  const positionIdx = getBoxCount();
-  const color = COLORS[positionIdx % COLORS.length];
+  const FILLS = [
+    '#4fc3f7','#81c784','#ffb74d','#f48fb1','#ce93d8',
+    '#80cbc4','#fff176','#ffcc80','#a5d6a7','#90caf9'
+  ];
+  const STROKES = [
+    '#0288d1','#388e3c','#e65100','#c2185b','#7b1fa2',
+    '#00695c','#f9a825','#ef6c00','#2e7d32','#1565c0'
+  ];
 
-  const div = document.createElement('div');
-  div.className = 'box-card';
-  div.dataset.serial = serial;
-  div.innerHTML = `
-    <div class="box-card-header">
-      <div class="box-badge">
-        <div class="box-color-dot" style="background:${color}"></div>
-        <span class="box-label">箱型 ${positionIdx + 1}</span>
-      </div>
-      <button class="btn-remove" onclick="removeBox(this)">✕ 移除</button>
-    </div>
-    <div class="grid-3">
-      <div class="field"><label class="ios-label">長度 (mm)</label><input type="number" class="ios-input bx-len" value="600" min="1"></div>
-      <div class="field"><label class="ios-label">寬度 (mm)</label><input type="number" class="ios-input bx-wid" value="400" min="1"></div>
-      <div class="field"><label class="ios-label">高度 (mm)</label><input type="number" class="ios-input bx-hei" value="400" min="1"></div>
-    </div>
-    <div class="grid-3">
-      <div class="field"><label class="ios-label">重量 (kg)</label><input type="number" class="ios-input bx-wgt" value="15" min="0.01" step="0.01"></div>
-      <div class="field"><label class="ios-label">數量</label><input type="number" class="ios-input bx-qty" value="100" min="1"></div>
-      <div class="field"><label class="ios-label">允許翻轉</label>
-        <select class="ios-select bx-rot">
-          <option value="true">允許</option>
-          <option value="false">不允許</option>
-        </select>
-      </div>
-    </div>`;
-  wrap.appendChild(div);
-  refreshBoxMeta();
-}
+  const PAD=44, PADR=10, PADT=28;
 
-function removeBox(btn) {
-  if (getBoxCount() <= 1) { showError('至少需要保留一個箱型'); return; }
-  btn.closest('.box-card').remove();
-  refreshBoxMeta();
-}
-
-function refreshBoxMeta() {
-  const cards = document.querySelectorAll('.box-card');
-  const total = cards.length;
-  cards.forEach((card, idx) => {
-    const lbl = card.querySelector('.box-label');
-    if (lbl) lbl.textContent = `箱型 ${idx + 1}`;
-    const dot = card.querySelector('.box-color-dot');
-    if (dot) dot.style.background = COLORS[idx % COLORS.length];
-    const rmBtn = card.querySelector('.btn-remove');
-    if (rmBtn) rmBtn.style.display = (total <= 1) ? 'none' : '';
-  });
-}
-
-function getBoxTypes() {
-  const boxes = [];
-  document.querySelectorAll('.box-card').forEach((div, idx) => {
-    const wgt = parseFloat(div.querySelector('.bx-wgt').value);
-    boxes.push({
-      id:       idx + 1,
-      color:    COLORS[idx % COLORS.length],
-      length:   parseInt(div.querySelector('.bx-len').value)   || 1,
-      width:    parseInt(div.querySelector('.bx-wid').value)   || 1,
-      height:   parseInt(div.querySelector('.bx-hei').value)   || 1,
-      weight:   (wgt > 0 ? wgt : 0.001),
-      quantity: parseInt(div.querySelector('.bx-qty').value)   || 0,
-      rotation: div.querySelector('.bx-rot').value === 'true'
-    });
-  });
-  return boxes;
-}
-
-function showError(msg) {
-  const el = document.getElementById('error-msg');
-  el.textContent = '⚠ ' + msg;
-  el.style.display = 'block';
-  clearTimeout(showError._t);
-  showError._t = setTimeout(() => { el.style.display = 'none'; }, 5000);
-}
-
-function validate(c, boxes) {
-  if (c.length < 1 || c.width < 1 || c.height < 1 || c.weight < 1) {
-    showError('貨櫃尺寸與載重必須大於 0'); return false;
+  function setupCanvas(id, cW, cH) {
+    const canvas = document.getElementById(id);
+    const maxW = viewWidth();
+    const maxH = isDesktop() ? 420 : 320;
+    const scale = Math.max(0.01, Math.min((maxW - PAD - PADR) / cW, (maxH - PADT - PAD) / cH));
+    const W = Math.ceil(cW * scale) + PAD + PADR;
+    const H = Math.ceil(cH * scale) + PADT + PAD;
+    const dpr = window.devicePixelRatio || 1;          // 高解析度螢幕清晰
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = TC.bg;
+    ctx.fillRect(0, 0, W, H);
+    return { ctx, scale, ox:PAD, oy:PADT, cW, cH, W };
   }
-  for (const bx of boxes) {
-    if (bx.length < 1 || bx.width < 1 || bx.height < 1) {
-      showError(`箱型 ${bx.id}：尺寸必須大於 0`); return false;
-    }
-    if (bx.quantity < 1) {
-      showError(`箱型 ${bx.id}：數量必須至少為 1`); return false;
-    }
-  }
-  return true;
-}
 
-function calculate() {
-  document.getElementById('error-msg').style.display = 'none';
-  const container = getContainer();
-  const boxTypes  = getBoxTypes();
-  if (!validate(container, boxTypes)) return;
-  const cVol = (container.length * container.width * container.height) / 1e9;
-  if (cVol === 0) { showError('貨櫃體積為 0'); return; }
-  const result = calcOptimal(container, boxTypes, cVol);
-  if (result.results.length === 0) {
-    showError('所有箱型均無法放入此貨櫃（請確認尺寸是否超出貨櫃）'); return;
-  }
-  renderResults(result, container, cVol);
-  document.getElementById('results').style.display = 'block';
-  setTimeout(() => {
-    document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 60);
-}
-
-function calcOptimal(container, boxTypes, cVol) {
-  const results = [];
-  let totalWeight = 0, totalVolume = 0;
-  boxTypes.forEach(bx => {
-    const base = [
-      { l: bx.length, w: bx.width,  h: bx.height },
-      { l: bx.length, w: bx.height, h: bx.width  },
-      { l: bx.width,  w: bx.length, h: bx.height },
-      { l: bx.width,  w: bx.height, h: bx.length },
-      { l: bx.height, w: bx.length, h: bx.width  },
-      { l: bx.height, w: bx.width,  h: bx.length }
-    ];
-    const seen = new Set();
-    const orientations = (bx.rotation ? base : [base[0]]).filter(o => {
-      const k = `${o.l},${o.w},${o.h}`;
-      if (seen.has(k)) return false;
-      seen.add(k); return true;
-    });
-    let best = null, maxCount = 0, bestLayout = [];
-    orientations.forEach(o => {
-      if (o.l > container.length || o.w > container.width || o.h > container.height) return;
-      const lc = Math.floor(container.length / o.l);
-      const wc = Math.floor(container.width  / o.w);
-      const hc = Math.floor(container.height / o.h);
-      const cnt = lc * wc * hc;
-      if (cnt > maxCount) {
-        maxCount = cnt;
-        best = { l:o.l, w:o.w, h:o.h, lc, wc, hc };
-        bestLayout = [];
-        for (let li = 0; li < lc; li++)
-          for (let wi = 0; wi < wc; wi++)
-            for (let hi = 0; hi < hc; hi++)
-              bestLayout.push({ x: li * o.l, y: wi * o.w, z: hi * o.h });
+  // fromBottom = true：箱子從地板往上堆（前視、側視）
+  function drawBoxGrid(ctx, ox, oy, scale, cols, rows, bW, bH, cH, fromBottom) {
+    const w = bW * scale, h = bH * scale;
+    for (let c = 0; c < cols; c++) {
+      for (let r = 0; r < rows; r++) {
+        const idx = (c*3 + r*7) % FILLS.length;
+        const x = ox + c * w;
+        const y = fromBottom ? oy + (cH - (r + 1) * bH) * scale : oy + r * h;
+        ctx.fillStyle = FILLS[idx];
+        ctx.fillRect(x, y, w, h);
+        const g = ctx.createLinearGradient(x, y, x + w, y + h);
+        g.addColorStop(0, 'rgba(255,255,255,0.18)');
+        g.addColorStop(1, 'rgba(0,0,0,0.10)');
+        ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+        if (w > 3 && h > 3) {
+          ctx.strokeStyle = STROKES[idx]; ctx.lineWidth = 1;
+          ctx.strokeRect(x + .5, y + .5, w - 1, h - 1);
+        }
+        if (w > 18 && h > 14) {
+          ctx.fillStyle = 'rgba(0,0,0,0.55)';
+          ctx.font = `bold ${Math.min(11, Math.floor(Math.min(w, h) * 0.38))}px monospace`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(c * rows + r + 1, x + w / 2, y + h / 2);
+        }
       }
-    });
-    if (!best || maxCount === 0) return;
-    let used = Math.min(maxCount, bx.quantity);
-    const remainCap = container.weight - totalWeight;
-    if (bx.weight * used > remainCap) {
-      used = Math.floor(remainCap / bx.weight);
     }
-    if (used <= 0) return;
-    const vol = (bx.length * bx.width * bx.height * used) / 1e9;
-    totalWeight += bx.weight * used;
-    totalVolume += vol;
-    results.push({
-      bx, best,
-      count: used,
-      weight: bx.weight * used,
-      volume: vol,
-      layout: bestLayout.slice(0, used)
+  }
+
+  function drawContainerFrame(ctx, ox, oy, cW, cH, scale) {
+    ctx.shadowColor = 'rgba(0,122,255,0.32)'; ctx.shadowBlur = 10;
+    ctx.strokeStyle = '#007AFF'; ctx.lineWidth = 2.5;
+    ctx.strokeRect(ox, oy, cW * scale, cH * scale);
+    ctx.shadowBlur = 0;
+    const m = 8;
+    ctx.strokeStyle = TC.corner; ctx.lineWidth = 1.5;
+    [[ox,oy],[ox+cW*scale,oy],[ox,oy+cH*scale],[ox+cW*scale,oy+cH*scale]].forEach(([cx,cy],i)=>{
+      const dx = i%2===0 ? 1 : -1, dy = i<2 ? 1 : -1;
+      ctx.beginPath(); ctx.moveTo(cx, cy+dy*m); ctx.lineTo(cx, cy); ctx.lineTo(cx+dx*m, cy); ctx.stroke();
     });
-  });
-  return { results, totalWeight, totalVolume, util: (totalVolume / cVol) * 100 };
+  }
+
+  function drawAxisLabels(ctx, ox, oy, cW, cH, scale, xLabel, yLabel) {
+    ctx.fillStyle = TC.axis; ctx.font = '10px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(`← ${xLabel}: ${cW} cm →`, ox + cW*scale/2, oy + cH*scale + 20);
+    ctx.save();
+    ctx.translate(16, oy + cH*scale/2); ctx.rotate(-Math.PI/2);
+    ctx.fillText(`← ${yLabel}: ${cH} cm →`, 0, 0);
+    ctx.restore();
+  }
+
+  function drawTitle(ctx, canvasW, text) {
+    ctx.fillStyle = TC.title;
+    ctx.font = 'bold 12px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(text, canvasW/2, 8, canvasW - 12);       // 窄畫面自動壓縮，不會超出
+  }
+
+  // 剩餘空間（紅色虛線）；fromBottom 時高度方向的空隙在上方
+  function drawResidual(ctx, ox, oy, scale, cW, cH, usedW, usedH, fromBottom) {
+    const remWcm = round1(cW - usedW), remHcm = round1(cH - usedH);
+    const remW = remWcm * scale, remH = remHcm * scale;
+    const label = (t, x, y) => {
+      ctx.fillStyle = '#FF3B30'; ctx.font = '9px monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(t, x, y);
+    };
+    if (remW > 2) {
+      const rx = ox + usedW * scale;
+      ctx.fillStyle = 'rgba(255,59,48,0.10)'; ctx.fillRect(rx, oy, remW, cH*scale);
+      ctx.strokeStyle = 'rgba(255,59,48,0.40)'; ctx.lineWidth = 1;
+      ctx.setLineDash([4,3]); ctx.strokeRect(rx, oy, remW, cH*scale); ctx.setLineDash([]);
+      if (remW > 22) label(`+${remWcm}`, rx + remW/2, oy + cH*scale/2);
+    }
+    if (remH > 2) {
+      const ry = fromBottom ? oy : oy + usedH * scale;
+      ctx.fillStyle = 'rgba(255,59,48,0.08)'; ctx.fillRect(ox, ry, usedW*scale, remH);
+      ctx.strokeStyle = 'rgba(255,59,48,0.35)'; ctx.lineWidth = 1;
+      ctx.setLineDash([4,3]); ctx.strokeRect(ox, ry, usedW*scale, remH); ctx.setLineDash([]);
+      if (remH > 16) label(`+${remHcm}`, ox + usedW*scale/2, ry + remH/2);
+    }
+  }
+
+  const owNote = result.ow ? `（受載重限制，實裝 ${result.adj} 箱）` : '';
+
+  // TOP VIEW 頂視圖（長 × 寬）
+  { const {ctx,scale,ox,oy,W} = setupCanvas('top-canvas',cLen,cWid);
+    drawTitle(ctx, W, `俯視圖  ${lc} × ${wc} = ${lc*wc} 箱/層${owNote}`);
+    drawBoxGrid(ctx,ox,oy,scale,lc,wc,bLen,bWid,cWid,false);
+    drawResidual(ctx,ox,oy,scale,cLen,cWid,lc*bLen,wc*bWid,false);
+    drawContainerFrame(ctx,ox,oy,cLen,cWid,scale);
+    drawAxisLabels(ctx,ox,oy,cLen,cWid,scale,'長','寬'); }
+
+  // FRONT VIEW 前視圖（寬 × 高，從櫃門看進去）
+  { const {ctx,scale,ox,oy,W} = setupCanvas('front-canvas',cWid,cHgt);
+    drawTitle(ctx, W, `門端視圖  ${wc} × ${hc} 層 = ${wc*hc} 箱/排`);
+    drawBoxGrid(ctx,ox,oy,scale,wc,hc,bWid,bHgt,cHgt,true);
+    drawResidual(ctx,ox,oy,scale,cWid,cHgt,wc*bWid,hc*bHgt,true);
+    drawContainerFrame(ctx,ox,oy,cWid,cHgt,scale);
+    drawAxisLabels(ctx,ox,oy,cWid,cHgt,scale,'寬','高'); }
+
+  // SIDE VIEW 側視圖（長 × 高）
+  { const {ctx,scale,ox,oy,W} = setupCanvas('side-canvas',cLen,cHgt);
+    drawTitle(ctx, W, `側視圖  ${lc} 排 × ${hc} 層${owNote}`);
+    drawBoxGrid(ctx,ox,oy,scale,lc,hc,bLen,bHgt,cHgt,true);
+    drawResidual(ctx,ox,oy,scale,cLen,cHgt,lc*bLen,hc*bHgt,true);
+    drawContainerFrame(ctx,ox,oy,cLen,cHgt,scale);
+    drawAxisLabels(ctx,ox,oy,cLen,cHgt,scale,'長','高'); }
+
+  // 3D VIEWS
+  draw3D();
+  drawIso();
 }
 
-function renderResults(result, container, cVol) {
-  const totalBoxes = result.results.reduce((s, r) => s + r.count, 0);
-  document.getElementById('res-total-boxes').textContent = totalBoxes.toLocaleString();
-  document.getElementById('res-util').textContent     = result.util.toFixed(1) + '%';
-  document.getElementById('res-weight').textContent   = result.totalWeight.toFixed(0);
-  document.getElementById('res-util-txt').textContent = result.util.toFixed(1) + '%';
-  document.getElementById('progress-bar').style.width = Math.min(result.util, 100).toFixed(1) + '%';
+/* ─────────────────────────────────────
+   3D VIEW  (純 canvas，不需外部套件)
+   座標：x = 貨櫃長度（0 = 櫃底最內側，cLen = 櫃門）
+         y = 貨櫃寬度，z = 高度（往上）
+───────────────────────────────────── */
+const V3 = { yaw: -0.75, pitch: 0.42, zoom: 1, key: '' };
+const LAYER_COLORS = ['#4fc3f7','#81c784','#ffb74d','#f48fb1','#ce93d8',
+                      '#80cbc4','#fff176','#ffcc80','#a5d6a7','#90caf9'];
 
-  const br = document.getElementById('box-results');
-  br.innerHTML = '';
-  result.results.forEach(r => {
-    const d = document.createElement('div');
-    d.className = 'box-res-item';
-    d.innerHTML = `
-      <div class="box-res-header" style="color:${r.bx.color}">
-        <div class="bri-dot" style="background:${r.bx.color}"></div>
-        📦 箱型 ${r.bx.id}　${r.bx.length}×${r.bx.width}×${r.bx.height} mm
-      </div>
-      <div class="box-res-row"><span class="brl-key">裝入數量</span><span class="brl-val">${r.count} 箱（請求 ${r.bx.quantity}）</span></div>
-      <div class="box-res-row"><span class="brl-key">總重量</span><span class="brl-val">${r.weight.toFixed(1)} kg</span></div>
-      <div class="box-res-row"><span class="brl-key">佔用體積</span><span class="brl-val">${r.volume.toFixed(3)} m³</span></div>
-      <div class="box-res-row"><span class="brl-key">最佳放置方向</span><span class="brl-val">${r.best.l}×${r.best.w}×${r.best.h} mm</span></div>
-      <div class="box-res-row"><span class="brl-key">排列（行×列×層）</span><span class="brl-val">${r.best.lc}×${r.best.wc}×${r.best.hc}</span></div>`;
-    br.appendChild(d);
-  });
-
-  const sb = document.getElementById('summary-body');
-  sb.innerHTML = '';
-  result.results.forEach(r => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${r.bx.length}×${r.bx.width}×${r.bx.height}</td><td>${r.count}</td><td>${r.weight.toFixed(0)}</td><td>${r.volume.toFixed(3)}</td><td>${(r.volume/cVol*100).toFixed(1)}%</td>`;
-    sb.appendChild(tr);
-  });
-  const tot = document.createElement('tr');
-  tot.className = 'total-row';
-  tot.innerHTML = `<td>總計</td><td>${totalBoxes}</td><td>${result.totalWeight.toFixed(0)}</td><td>${result.totalVolume.toFixed(3)}</td><td>${result.util.toFixed(1)}%</td>`;
-  sb.appendChild(tot);
-
-  const leg = document.getElementById('legend');
-  leg.innerHTML = '';
-  result.results.forEach(r => {
-    const li = document.createElement('div');
-    li.className = 'legend-item';
-    li.innerHTML = `<div class="legend-dot" style="background:${r.bx.color}"></div>箱型${r.bx.id} (${r.bx.length}×${r.bx.width}×${r.bx.height})`;
-    leg.appendChild(li);
-  });
-
-  requestAnimationFrame(() => drawViews(result.results, container));
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.min(255, Math.round(((n >> 16) & 255) * f));
+  const g = Math.min(255, Math.round(((n >> 8) & 255) * f));
+  const b = Math.min(255, Math.round((n & 255) * f));
+  return `rgb(${r},${g},${b})`;
 }
 
-function makeCanvas(id, containerDimA, containerDimB) {
-  const canvas = document.getElementById(id);
-  const dpr = Math.min(window.devicePixelRatio || 1, 3);
-  const availW = Math.max(canvas.parentElement.clientWidth - 32, 100);
-  const aspect = containerDimB / containerDimA;
-  const displayW = availW;
-  const displayH = Math.max(Math.round(displayW * aspect), 60);
-  canvas.width  = Math.round(displayW * dpr);
-  canvas.height = Math.round(displayH * dpr);
-  canvas.style.width  = displayW + 'px';
-  canvas.style.height = displayH + 'px';
+function flashBtn(btn) {
+  if (!btn) return;
+  btn.classList.add('pressed');
+  setTimeout(() => btn.classList.remove('pressed'), 180);
+}
+document.addEventListener('click', e => { const b = e.target.closest('.d3-btn'); if (b) flashBtn(b); });
+
+function reset3DView() {
+  V3.yaw = -0.75; V3.pitch = 0.42; V3.zoom = 1;
+  draw3D();
+}
+function zoom3D(f) { V3.zoom = Math.max(0.4, Math.min(5, V3.zoom * f)); draw3D(); }
+
+// 共用 3D 繪圖：互動視圖與等角圖都用這支
+function render3D(canvasId, yaw, pitch, zoom, rowsShown, layersShown, titleText) {
+  const st = window._lastCalcState;
+  const canvas = document.getElementById(canvasId);
+  if (!st || !canvas) return 0;
+  const { best, cLen, cWid, cHgt } = st;
+  const [bl, bw, bh] = best.boxDims;
+  const [lc, wc, hc] = best.counts;
+  const TC = getThemeColors();
+
+
+  // 超重時只畫得到 adj 箱（依裝櫃順序：由內往外一排一排、每排由下往上）
+  const limit = best.adj;
+  const perRow = wc * hc;
+  const has = (i, j, k) =>
+    i >= 0 && j >= 0 && k >= 0 && i < lc && j < wc && k < hc &&
+    i < rowsShown && k < layersShown &&
+    (i * perRow + k * wc + j) < limit;
+
+  let shownCount = 0;
+  for (let i = 0; i < Math.min(lc, rowsShown); i++)
+    for (let k = 0; k < Math.min(hc, layersShown); k++)
+      for (let j = 0; j < wc; j++) if (has(i, j, k)) shownCount++;
+
+  // canvas 尺寸（高解析度螢幕也清晰）
+  const W = viewWidth(), H = isDesktop() ? 480 : (window.innerWidth < 480 ? 300 : 360);
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
   const ctx = canvas.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, displayW, displayH);
-  return { ctx, W: displayW, H: displayH };
-}
+  ctx.fillStyle = TC.bg; ctx.fillRect(0, 0, W, H);
 
-function drawView(canvasId, dimA, dimB, results, getBoxA, getBoxB, getBoxPosA, getBoxPosB) {
-  const PAD = 14;
-  const { ctx, W, H } = makeCanvas(canvasId, dimA, dimB);
-  const scA = (W - PAD * 2) / dimA;
-  const scB = (H - PAD * 2) / dimB;
-  const sc  = Math.min(scA, scB);
-  ctx.strokeStyle = '#AEAEB2'; ctx.lineWidth = 1.5;
-  ctx.strokeRect(PAD, PAD, dimA * sc, dimB * sc);
-  results.forEach(r => {
-    ctx.fillStyle   = r.bx.color + '55';
-    ctx.strokeStyle = r.bx.color;
-    ctx.lineWidth   = 0.8;
-    r.layout.forEach(b => {
-      const bA = getBoxA(r.best);
-      const bB = getBoxB(r.best);
-      const pA = getBoxPosA(b);
-      const pB = getBoxPosB(b);
-      ctx.fillRect(PAD + pA * sc, PAD + pB * sc, bA * sc, bB * sc);
-      ctx.strokeRect(PAD + pA * sc, PAD + pB * sc, bA * sc, bB * sc);
-    });
-  });
-}
-
-function drawViews(results, c) {
-  drawView('top-view',  c.length, c.width,  results, best => best.l, best => best.w, b => b.x, b => b.y);
-  drawView('side-view', c.length, c.height, results, best => best.l, best => best.h, b => b.x, b => b.z);
-}
-
-// Init
-addBoxType();
-refreshBoxMeta();
-
-// ── Theme toggle ──────────────────────────────────────────────
-function toggleTheme() {
-  const isDark = document.documentElement.classList.toggle('dark');
-  document.getElementById('theme-knob').textContent = isDark ? '🌙' : '☀️';
-  try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch(e){}
-}
-
-// Apply saved or system preference on load
-(function initTheme() {
-  let pref = 'light';
-  try { pref = localStorage.getItem('theme') || 'light'; } catch(e){}
-  if (pref === 'dark' || (pref === 'light' ? false : window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.documentElement.classList.add('dark');
-    const knob = document.getElementById('theme-knob');
-    if (knob) knob.textContent = '🌙';
+  // 投影（正投影）
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const diag = Math.hypot(cLen, cWid, cHgt);
+  const scale = Math.min((W - 30) / diag, (H - 60) / (diag * 0.62)) * zoom;
+  const mx = cLen / 2, my = cWid / 2, mz = cHgt / 2;
+  const sx0 = W / 2, sy0 = H / 2 + 10;
+  function P(x, y, z) {
+    x -= mx; y -= my; z -= mz;
+    const a = x * cy - y * sy;
+    const b = x * sy + y * cy;
+    const up = z * cp + b * sp;
+    const d  = b * cp - z * sp;          // 越大越遠
+    return [sx0 + a * scale, sy0 - up * scale, d];
   }
+  const nDepth = (nx, ny, nz) => (nx * sy + ny * cy) * cp - nz * sp;
+
+  // 六個面：方向、亮度、四個角（相對於箱子原點，單位為箱子尺寸比例）
+  const FACES = [
+    { n:[ 0, 0, 1], f:1.00, nb:[0,0,1],  c:[[0,0,1],[1,0,1],[1,1,1],[0,1,1]] },
+    { n:[ 0, 0,-1], f:0.55, nb:[0,0,-1], c:[[0,0,0],[0,1,0],[1,1,0],[1,0,0]] },
+    { n:[ 1, 0, 0], f:0.86, nb:[1,0,0],  c:[[1,0,0],[1,1,0],[1,1,1],[1,0,1]] },
+    { n:[-1, 0, 0], f:0.86, nb:[-1,0,0], c:[[0,0,0],[0,0,1],[0,1,1],[0,1,0]] },
+    { n:[ 0, 1, 0], f:0.70, nb:[0,1,0],  c:[[0,1,0],[0,1,1],[1,1,1],[1,1,0]] },
+    { n:[ 0,-1, 0], f:0.70, nb:[0,-1,0], c:[[0,0,0],[1,0,0],[1,0,1],[0,0,1]] },
+  ].filter(F => nDepth(...F.n) < 0);   // 只留面向觀看者的面
+
+  // 貨櫃：先畫後方的面（半透明底板＋後牆）
+  const corners = [];
+  for (const x of [0, cLen]) for (const y of [0, cWid]) for (const z of [0, cHgt]) corners.push([x, y, z]);
+  const box6 = [
+    { n:[0,0,-1], pts:[[0,0,0],[cLen,0,0],[cLen,cWid,0],[0,cWid,0]] },
+    { n:[0,0, 1], pts:[[0,0,cHgt],[cLen,0,cHgt],[cLen,cWid,cHgt],[0,cWid,cHgt]] },
+    { n:[-1,0,0], pts:[[0,0,0],[0,cWid,0],[0,cWid,cHgt],[0,0,cHgt]] },
+    { n:[1,0,0],  pts:[[cLen,0,0],[cLen,cWid,0],[cLen,cWid,cHgt],[cLen,0,cHgt]] },
+    { n:[0,-1,0], pts:[[0,0,0],[cLen,0,0],[cLen,0,cHgt],[0,0,cHgt]] },
+    { n:[0,1,0],  pts:[[0,cWid,0],[cLen,cWid,0],[cLen,cWid,cHgt],[0,cWid,cHgt]] },
+  ];
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  box6.forEach(F => {
+    if (nDepth(...F.n) > 0) {            // 背向觀看者 = 後方的牆，先畫
+      ctx.beginPath();
+      F.pts.forEach((p, i) => { const q = P(...p); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
+      ctx.closePath();
+      ctx.fillStyle = isDark ? 'rgba(10,132,255,0.10)' : 'rgba(0,122,255,0.06)';
+      ctx.fill();
+    }
+  });
+
+  // 收集看得到的箱子（內部被包住的不畫，大幅提升速度）
+  const items = [];
+  for (let i = 0; i < Math.min(lc, rowsShown); i++)
+    for (let j = 0; j < wc; j++)
+      for (let k = 0; k < Math.min(hc, layersShown); k++) {
+        if (!has(i, j, k)) continue;
+        const faces = FACES.filter(F => !has(i + F.nb[0], j + F.nb[1], k + F.nb[2]));
+        if (!faces.length) continue;
+        const x0 = i * bl, y0 = j * bw, z0 = k * bh;
+        const d = P(x0 + bl / 2, y0 + bw / 2, z0 + bh / 2)[2];
+        items.push({ x0, y0, z0, k, faces, d });
+      }
+  items.sort((a, b) => b.d - a.d);       // 由遠到近畫（畫家演算法）
+
+  const pxSize = Math.min(bl, bw, bh) * scale;
+  const strokeOn = pxSize > 3.5;
+  ctx.lineJoin = 'round';
+  for (const it of items) {
+    const base = LAYER_COLORS[it.k % LAYER_COLORS.length];
+    for (const F of it.faces) {
+      ctx.beginPath();
+      F.c.forEach((c, n) => {
+        const q = P(it.x0 + c[0] * bl, it.y0 + c[1] * bw, it.z0 + c[2] * bh);
+        n ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]);
+      });
+      ctx.closePath();
+      ctx.fillStyle = shade(base, F.f);
+      ctx.fill();
+      if (strokeOn) { ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 0.7; ctx.stroke(); }
+    }
+  }
+
+  // 貨櫃外框（12 條邊）
+  const E = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+  ctx.strokeStyle = '#007AFF'; ctx.lineWidth = 1.6;
+  E.forEach(([a, b]) => {
+    const p = P(...corners[a]), q = P(...corners[b]);
+    ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+  });
+
+  // 櫃門位置標示
+  const door = P(cLen, cWid / 2, cHgt);
+  if (nDepth(1, 0, 0) > -0.8) {          // 正對櫃門看時不標，以免蓋住箱子
+  ctx.fillStyle = '#FF9F0A'; ctx.font = 'bold 12px "Noto Sans TC",sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.fillText('▼ 櫃門', door[0], door[1] - 4);
+  }
+
+  // 標題與數量
+  ctx.fillStyle = TC.title; ctx.font = 'bold 12px "Noto Sans TC",sans-serif';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  if (best.adj === 0) {
+    ctx.fillStyle = '#FF3B30'; ctx.font = 'bold 14px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('箱子裝不進貨櫃，請確認尺寸', W / 2, H / 2 - 70, W - 20);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  }
+  ctx.fillStyle = TC.title; ctx.font = 'bold 12px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+  ctx.fillText(`${titleText}  ${lc}×${wc}×${hc}（長×寬×高）`, 10, 8, W - 20);
+  ctx.fillStyle = TC.axis; ctx.font = '11px "Noto Sans TC",sans-serif';
+  ctx.fillText(`目前顯示 ${shownCount} / ${best.adj} 箱`, 10, 26);
+  if (best.ow) {
+    ctx.fillStyle = '#FF3B30';
+    ctx.fillText(`⚠ 受載重限制：只畫出 ${best.adj} 箱（空間可放 ${best.total} 箱）`, 10, 42, W - 20);
+  }
+  return shownCount;
+}
+
+// 3D 互動：讀取滑桿 → 繪圖
+function draw3D() {
+  const st = window._lastCalcState;
+  if (!st) return;
+  const { best, cLen, cWid, cHgt } = st;
+  const [lc, , hc] = best.counts;
+  const rowsEl = document.getElementById('d3-rows');
+  const layEl  = document.getElementById('d3-layers');
+  const key = [cLen,cWid,cHgt,...best.boxDims,best.adj].join(',');
+  if (V3.key !== key) {                     // 新的計算結果 → 滑桿重設為全部顯示
+    V3.key = key;
+    rowsEl.max = Math.max(1, lc); rowsEl.value = Math.max(1, lc);
+    layEl.max  = Math.max(1, hc); layEl.value  = Math.max(1, hc);
+  }
+  document.getElementById('d3-rows-v').textContent = `${rowsEl.value}/${lc}`;
+  document.getElementById('d3-layers-v').textContent = `${layEl.value}/${hc}`;
+  render3D('d3-canvas', V3.yaw, V3.pitch, V3.zoom, +rowsEl.value, +layEl.value, '3D 互動');
+}
+
+// 等角圖：固定標準等角視角（水平 45°、俯角 35.26°），顯示全部箱子
+function drawIso() {
+  render3D('iso-canvas', -Math.PI / 4, Math.atan(1 / Math.SQRT2), 1, Infinity, Infinity, '等角圖');
+}
+
+// 拖曳旋轉（滑鼠、觸控都可以）
+(function init3DDrag() {
+  const cv = document.getElementById('d3-canvas');
+  let drag = null;
+  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return;
+    V3.yaw   -= (e.clientX - drag[0]) * 0.01;
+    V3.pitch  = Math.max(-0.2, Math.min(1.55, V3.pitch + (e.clientY - drag[1]) * 0.01));
+    drag = [e.clientX, e.clientY];
+    draw3D();
+  });
+  const end = () => { drag = null; };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+  cv.addEventListener('wheel', e => { e.preventDefault(); zoom3D(e.deltaY < 0 ? 1.1 : 1/1.1); }, { passive:false });
+
 })();
+
+/* ─────────────────────────────────────
+   RESPONSIVE HELPERS 響應式輔助
+───────────────────────────────────── */
+function isDesktop() {
+  return window.matchMedia('(min-width: 1024px)').matches;
+}
+// 示意圖可用寬度：依「視圖預覽」卡片實際寬度計算（手機、電腦都適用）
+function viewWidth() {
+  const tabs = document.querySelector('#result-section .view-tabs');
+  const w = tabs ? tabs.clientWidth - 22 : 0;     // 扣掉圖框內距(10×2)與邊框(1×2)
+  const fallback = Math.min(window.innerWidth - 90, 600);
+  return Math.max(180, Math.floor(Math.min(w > 0 ? w : fallback, 1100)));
+}
+// 視窗大小改變（或手機轉向）時重畫所有示意圖
+let _resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(_resizeTimer);
+  _resizeTimer = setTimeout(() => {
+    const st = window._lastCalcState;
+    if (st) drawAll(st.best, st.cLen, st.cWid, st.cHgt);
+  }, 120);
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  // 在輸入框按 Enter 直接計算；修改貨櫃尺寸時同步「貨櫃類型」標籤
+  document.querySelectorAll('.field input').forEach(inp => {
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); calculate(); } });
+    inp.addEventListener('input', () => inp.classList.remove('invalid'));
+  });
+  ['c-len','c-wid','c-hgt','c-wgt'].forEach(id =>
+    document.getElementById(id).addEventListener('input', syncTypeTab));
+  // 開關可用鍵盤操作
+  const tg = document.getElementById('rot-toggle');
+  tg.setAttribute('role', 'switch'); tg.setAttribute('tabindex', '0'); tg.setAttribute('aria-checked', 'true');
+  tg.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleRot(tg); } });
+  calculate(false);
+});
+
 </script>
+
 </body>
 </html>
