@@ -205,6 +205,7 @@ html.dark .type-tab.active,html.dark .vtab.active{background:rgba(59,155,255,.20
 .note{font-size:13px;border-radius:12px;padding:10px 12px;line-height:1.55;border:1px solid transparent}
 .note.e{background:var(--warn-soft);color:var(--warn);border-color:rgba(255,59,48,.22)}
 .note.w{background:var(--amber-soft);color:var(--amber);border-color:rgba(255,160,0,.25)}
+.note.i{background:var(--accent-soft);color:var(--accent);border-color:rgba(0,122,255,.22)}
 .note.ok{background:var(--ok-soft);color:var(--ok);border-color:rgba(52,199,89,.25)}
 
 /* 明細 */
@@ -517,9 +518,9 @@ canvas{display:block;max-width:100%;margin:0 auto;border-radius:12px;background:
             <div class="d-hint">按 ▶ 會依「裝載步驟」從貨櫃最內側一塊一塊裝到櫃門端；也可拖曳滑桿停在任一步。Shift＋拖曳（或右鍵拖曳）可平移。</div>
           </div>
           <div class="view" data-v="iso"><div class="view-title">等角圖（靜態，適合列印）</div><canvas id="cvIso"></canvas></div>
-          <div class="view" data-v="top"><div class="view-title">頂視圖（俯視）— 長 × 寬，顯示最上層</div><canvas id="cvTop"></canvas></div>
-          <div class="view" data-v="side"><div class="view-title">側視圖 — 長 × 高，從左側看</div><canvas id="cvSide"></canvas></div>
-          <div class="view" data-v="door"><div class="view-title">門端圖 — 寬 × 高，打開櫃門看進去</div><canvas id="cvDoor"></canvas></div>
+          <div class="view" data-v="top"><div class="view-title">頂視圖（俯視）— 長 × 寬，顯示最上層；<span style="color:var(--warn)">紅色虛線＝從上往下看完全空著的地方</span></div><canvas id="cvTop"></canvas></div>
+          <div class="view" data-v="side"><div class="view-title">側視圖 — 長 × 高，從左側看；<span style="color:var(--warn)">紅色虛線＝整排都空著的地方</span></div><canvas id="cvSide"></canvas></div>
+          <div class="view" data-v="door"><div class="view-title">門端圖 — 寬 × 高，打開櫃門看進去；<span style="color:var(--warn)">紅色虛線＝從門口到最內側都空著的地方</span></div><canvas id="cvDoor"></canvas></div>
         </div>
         <div class="legend" id="legend"></div>
       </div>
@@ -958,6 +959,9 @@ function render() {
 
   // 提醒
   const N = [];
+  const mX = res.blocks.reduce((m, b) => Math.max(m, b.X), 0), mY = res.blocks.reduce((m, b) => Math.max(m, b.Y), 0), mZ = res.blocks.reduce((m, b) => Math.max(m, b.Z), 0);
+  const freeV = (cVol - res.vol) / 1e9;
+  N.push(['i', `📐 剩餘空間 <b>${fmt(freeV, 2)} m³</b>（${fmt(100 - volPct, 1)}%）<br>櫃門端淨空長度 <b>${fmt(C.L - mX)}</b> mm・頂部最小淨空 <b>${fmt(C.H - mZ)}</b> mm・側邊最小淨空 <b>${fmt(C.W - mY)}</b> mm`]);
   types.forEach((t, k) => {
     const rem = t.qty - res.placed[k];
     if (rem > 0) N.push(['e', `${esc(t.label)}：尚有 <b>${fmt(rem)}</b> 箱未裝入（${res.reasons[k]}）`]);
@@ -965,7 +969,7 @@ function render() {
   if (res.count && wtPct >= 30 && Math.abs(cgPct) > 10) N.push(['w', `重心偏離貨櫃中心 ${fmt(Math.abs(cgPct), 1)}%（${cgOff > 0 ? '偏櫃門端' : '偏內側'}），建議把較重的箱子往中間調整，並與物流確認。`]);
   if (res.count && wtPct >= 30 && Math.abs(cgYOff) > C.W * 0.05) N.push(['w', `左右重心偏移 ${fmt(Math.abs(cgYOff))} mm，建議左右平均擺放。`]);
   if (wtPct > 95) N.push(['w', '總重已接近載重上限，請留意各國道路限重與過磅規定。']);
-  if (!N.length) N.push(['ok', '✓ 所有箱子皆已裝入，且未超過載重。']);
+  if (N.length === 1) N.push(['ok', '✓ 所有箱子皆已裝入，且未超過載重。']);
   $('warns').innerHTML = N.map(([c, m]) => `<div class="note ${c}">${m}</div>`).join('');
 
   // 彙總表
@@ -1014,7 +1018,8 @@ function render() {
       <td data-label="箱數">${fmt(b.cnt)}</td><td data-label="起點 X/Y/Z">${fmt(b.x)} / ${fmt(b.y)} / ${fmt(b.z)}</td></tr>`;
   }).join('');
 
-  $('legend').innerHTML = types.map((t, k) => `<span><i style="background:${t.color}"></i>${esc(t.label)}・${fmt(res.placed[k])} 箱</span>`).join('');
+  $('legend').innerHTML = types.map((t, k) => `<span><i style="background:${t.color}"></i>${esc(t.label)}・${fmt(res.placed[k])} 箱</span>`).join('')
+    + `<span><i style="background:var(--warn-soft);border:1px dashed var(--warn)"></i>剩餘空間（mm）</span>`;
 
   requestAnimationFrame(() => { drawAll(); V3.reset(true); });
 }
@@ -1052,6 +1057,40 @@ function expandBoxes(res, types) {
 }
 function availWidth() { return Math.max(($('viewsBody').clientWidth || 300), 200); }
 
+/* 剩餘空間：在某個視角下「完全沒有箱子」的區域（座標壓縮後合併成矩形） */
+function freeRects(dimA, dimB, rects) {
+  const xs = [...new Set([0, dimA, ...rects.flatMap(r => [r[0], r[0] + r[2]])])].filter(v => v >= 0 && v <= dimA).sort((a, b) => a - b);
+  const ys = [...new Set([0, dimB, ...rects.flatMap(r => [r[1], r[1] + r[3]])])].filter(v => v >= 0 && v <= dimB).sort((a, b) => a - b);
+  const nx = xs.length - 1, ny = ys.length - 1;
+  if (nx < 1 || ny < 1) return [];
+  const ix = new Map(xs.map((v, i) => [v, i])), iy = new Map(ys.map((v, i) => [v, i]));
+  const cov = new Uint8Array(nx * ny);
+  rects.forEach(r => {
+    const i0 = ix.get(Math.max(0, r[0])), i1 = ix.get(Math.min(dimA, r[0] + r[2]));
+    const j0 = iy.get(Math.max(0, r[1])), j1 = iy.get(Math.min(dimB, r[1] + r[3]));
+    if (i0 === undefined || i1 === undefined || j0 === undefined || j1 === undefined) return;
+    for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) cov[j * nx + i] = 1;
+  });
+  // 每列找出空白段，與上一列相同範圍的段落合併
+  const out = []; let open = new Map();
+  for (let j = 0; j <= ny; j++) {
+    const runs = new Map();
+    if (j < ny) {
+      let i = 0;
+      while (i < nx) {
+        if (cov[j * nx + i]) { i++; continue; }
+        let k = i; while (k < nx && !cov[j * nx + k]) k++;
+        runs.set(i + ',' + k, [i, k]); i = k;
+      }
+    }
+    const next = new Map();
+    runs.forEach((r, key) => { next.set(key, open.has(key) ? open.get(key) : { i0: r[0], i1: r[1], j0: j }); });
+    open.forEach((o, key) => { if (!runs.has(key)) out.push([xs[o.i0], ys[o.j0], xs[o.i1] - xs[o.i0], ys[j] - ys[o.j0]]); });
+    open = next;
+  }
+  return out.filter(r => r[2] >= 1 && r[3] >= 1);
+}
+
 function draw2D(cv, dimA, dimB, items, rectOf, maxH, labels) {
   const P = 22, availW = availWidth();
   const sc = Math.min((availW - P * 2) / dimA, (maxH - P * 2) / dimB);
@@ -1068,6 +1107,25 @@ function draw2D(cv, dimA, dimB, items, rectOf, maxH, labels) {
     ctx.fillRect(P + ra * sc, P + rb * sc, rw * sc, rh * sc);
     ctx.strokeStyle = col; ctx.lineWidth = thin;
     ctx.strokeRect(P + ra * sc + .25, P + rb * sc + .25, Math.max(rw * sc - .5, .5), Math.max(rh * sc - .5, .5));
+  });
+  // 剩餘空間（紅色虛線框＋尺寸 mm）
+  const blkRects = last.res.blocks.map(b => rectOf({ x: b.x, y: b.y, z: b.z, a: b.X - b.x, b: b.Y - b.y, c: b.Z - b.z }));
+  const fr = freeRects(dimA, dimB, blkRects);
+  const red = dark ? '255,105,97' : '224,53,43';
+  ctx.font = '600 10.5px ' + getComputedStyle(document.body).fontFamily;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  fr.forEach(([ra, rb, rw, rh]) => {
+    const X = P + ra * sc, Y = P + rb * sc, pw = rw * sc, ph = rh * sc;
+    if (pw < 1 || ph < 1) return;
+    ctx.fillStyle = `rgba(${red},.10)`; ctx.fillRect(X, Y, pw, ph);
+    ctx.strokeStyle = `rgba(${red},.55)`; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
+    ctx.strokeRect(X + .5, Y + .5, Math.max(pw - 1, .5), Math.max(ph - 1, .5)); ctx.setLineDash([]);
+    const full = `${fmt(rw)}×${fmt(rh)}`, short = `+${fmt(Math.min(rw, rh))}`;
+    ctx.fillStyle = `rgb(${red})`;
+    const tf = ctx.measureText(full).width, ts = ctx.measureText(short).width;
+    if (pw >= tf + 8 && ph >= 15) ctx.fillText(full, X + pw / 2, Y + ph / 2);
+    else if (pw >= ts + 6 && ph >= 13) ctx.fillText(short, X + pw / 2, Y + ph / 2);
+    else if (ph >= ts + 6 && pw >= 12) { ctx.save(); ctx.translate(X + pw / 2, Y + ph / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(short, 0, 0); ctx.restore(); }
   });
   ctx.strokeStyle = dark ? 'rgba(255,255,255,.6)' : 'rgba(15,23,42,.55)'; ctx.lineWidth = 1.6;
   ctx.strokeRect(P, P, dimA * sc, dimB * sc);
@@ -1274,6 +1332,13 @@ const V3 = (() => {
     E.forEach(([a, b]) => L.push(...a, 0, 0, 0, ...fr, ...b, 0, 0, 0, ...fr));
     const D = [[c(C.L,0,0),c(C.L,C.W,0)],[c(C.L,0,C.H),c(C.L,C.W,C.H)],[c(C.L,0,0),c(C.L,0,C.H)],[c(C.L,C.W,0),c(C.L,C.W,C.H)]];
     D.forEach(([a, b]) => L.push(...a, 0, 0, 0, ...door, ...b, 0, 0, 0, ...door));
+    // 櫃門端剩餘空間（紅框）
+    const mX = last.res.blocks.reduce((m, b) => Math.max(m, b.X), 0);
+    if (C.L - mX > 1) {
+      const rd = [0.95, 0.25, 0.2];
+      const Q = [[c(mX,0,0),c(mX,C.W,0)],[c(mX,0,C.H),c(mX,C.W,C.H)],[c(mX,0,0),c(mX,0,C.H)],[c(mX,C.W,0),c(mX,C.W,C.H)]];
+      Q.forEach(([a, b]) => L.push(...a, 0, 0, 0, ...rd, ...b, 0, 0, 0, ...rd));
+    }
     return { data: new Float32Array(A.concat(L)), tris, lines: L.length / 9 };
   }
 
